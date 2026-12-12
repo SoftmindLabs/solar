@@ -1,0 +1,78 @@
+"use client";
+
+import { useState } from "react";
+import { site } from "@/content/site";
+import { Reveal, Arrow } from "./ui";
+
+const s = site.savings;
+const money = (n: number) => `${site.currency}${Math.round(n).toLocaleString("en-US")}`;
+
+function estimate(bill: number) {
+  const monthly = bill * s.offset;
+  let lifetime = 0;
+  for (let y = 0; y < s.years; y++) lifetime += monthly * 12 * (1 + s.utilityInflation) ** y;
+  const kwhPerMonth = bill / s.pricePerKwh;
+  const systemKw = kwhPerMonth / (30 * s.sunHours * 0.8);
+  return { monthly, lifetime, systemKw };
+}
+
+export function SavingsCalculator() {
+  const [bill, setBill] = useState<number>(s.defaultBill);
+  const [showBreakdown, setShowBreakdown] = useState(false);
+  const { monthly, lifetime, systemKw } = estimate(bill);
+  const pct = ((bill - s.min) / (s.max - s.min)) * 100;
+
+  return (
+    <section id="savings" className="bg-leaf-50 py-24">
+      <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 lg:grid-cols-2">
+        <Reveal>
+          <h2 className="h-display text-5xl md:text-[56px]">{s.title[0]}<br />{s.title[1]}</h2>
+          <p className="mt-4 text-xl text-ink/60">{s.subtitle}</p>
+          <div className="mt-14 flex items-end justify-between gap-4 text-lg md:text-xl">
+            <label htmlFor="bill">{s.question}</label>
+            <span className="shrink-0 font-semibold">{money(bill)}/mo</span>
+          </div>
+          <input
+            id="bill" type="range" min={s.min} max={s.max} step={s.step} value={bill}
+            onChange={(e) => setBill(Number(e.target.value))}
+            className="mt-4 h-10 w-full cursor-pointer appearance-none rounded-full bg-transparent
+              [&::-webkit-slider-runnable-track]:h-10 [&::-webkit-slider-runnable-track]:rounded-full
+              [&::-webkit-slider-thumb]:mt-0 [&::-webkit-slider-thumb]:h-10 [&::-webkit-slider-thumb]:w-14 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-white [&::-webkit-slider-thumb]:shadow-md
+              [&::-moz-range-thumb]:h-10 [&::-moz-range-thumb]:w-14 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:bg-white"
+            style={{ background: `linear-gradient(to right, #066546 ${pct}%, #d6efe2 ${pct}%)` }}
+          />
+        </Reveal>
+
+        <Reveal delay={0.15}>
+          <div className="relative overflow-hidden rounded-[30px] bg-leaf p-10 text-center text-cream">
+            <div className="pointer-events-none absolute -left-20 top-1/2 h-72 w-72 -translate-y-1/2 rounded-full bg-lime-400/25 blur-3xl" />
+            <div className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-gold/30 blur-2xl" />
+            <div className="relative">
+              <div className="font-[family-name:var(--font-display)] text-[56px] font-semibold leading-none">{money(monthly)}</div>
+              <p className="mt-3 text-xl">saved every month with solar</p>
+              <hr className="mx-auto my-6 border-white/15" />
+              <p className="font-[family-name:var(--font-hand)] text-2xl font-bold text-gold">Over {s.years} years, that&apos;s</p>
+              <p className="font-[family-name:var(--font-display)] text-3xl font-semibold text-gold">{money(lifetime)} saved!!</p>
+              {showBreakdown && (
+                <dl className="mx-auto mt-6 grid max-w-sm grid-cols-2 gap-2 rounded-2xl bg-white/10 p-4 text-left text-sm">
+                  <dt className="text-cream/70">Suggested system</dt><dd className="text-right font-semibold">{systemKw.toFixed(1)} kW</dd>
+                  <dt className="text-cream/70">Yearly savings</dt><dd className="text-right font-semibold">{money(monthly * 12)}</dd>
+                  <dt className="text-cream/70">Bill offset</dt><dd className="text-right font-semibold">{Math.round(s.offset * 100)}%</dd>
+                </dl>
+              )}
+              <div className="mt-8 grid gap-3 sm:grid-cols-2">
+                <button onClick={() => setShowBreakdown(!showBreakdown)} className="group rounded-full bg-white/15 px-6 py-4 text-lg font-semibold transition hover:bg-white/25">
+                  {showBreakdown ? "Hide breakdown" : "Full breakdown"} <Arrow />
+                </button>
+                <a href="#quote" className="group rounded-full bg-white px-6 py-4 text-lg font-semibold text-ink transition hover:bg-cream">
+                  Get free quote <Arrow />
+                </a>
+              </div>
+            </div>
+          </div>
+          <p className="mx-auto mt-4 max-w-xl text-center text-xs text-ink/50">{s.disclaimer}</p>
+        </Reveal>
+      </div>
+    </section>
+  );
+}

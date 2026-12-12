@@ -1,0 +1,114 @@
+// All homepage copy and settings live here — edit this file to rebrand.
+// NOTE: stats, prices and testimonials below are PLACEHOLDERS. Replace with real data before launch.
+
+const img = (id: string, w = 1600) => `https://images.unsplash.com/photo-${id}?w=${w}&q=80&auto=format&fit=crop`;
+
+export const site = {
+  brand: "Soolar",
+  currency: "$",
+  phone: "+1 (555) 010-2030",
+  email: "hello@soolar.example",
+
+  nav: {
+    links: [
+      { label: "Residential", href: "#features" },
+      { label: "Savings", href: "#savings" },
+      { label: "Financing", href: "#financing" },
+    ],
+    dropdown: {
+      label: "About us",
+      items: [
+        { label: "Our team", href: "#" },
+        { label: "Projects", href: "#" },
+        { label: "Reviews", href: "#reviews" },
+        { label: "Contact", href: "#quote" },
+      ],
+    },
+    cta: { label: "Book free survey", href: "#quote" },
+  },
+
+  hero: {
+    title: "The smarter way to power your home",
+    subtitle: "Solar designed, installed and monitored for you from day one.",
+    cta: { label: "Get a free quote", href: "#quote" },
+    image: img("1613665813446-82a78c468a1d", 2400),
+  },
+
+  stats: {
+    eyebrow: "Powering homes with clean energy",
+    items: [
+      { icon: "sun", value: 2400, suffix: "+", label: "Homes powered" },
+      { icon: "bolt", value: 18.6, decimals: 1, suffix: " MW", label: "Solar installed" },
+      { icon: "leaf", value: 31.2, decimals: 1, suffix: "K", label: "Tonnes of CO₂ avoided" },
+      { icon: "shield", value: 25, suffix: " yrs", label: "Panel warranty" },
+    ],
+  },
+
+  savings: {
+    title: ["Shine more,", "save more!"],
+    subtitle: "See what solar could save you on your electricity bill.",
+    question: "What's your average monthly electric bill?",
+    min: 50,
+    max: 500,
+    step: 10,
+    defaultBill: 180,
+    // assumptions used by the calculator
+    offset: 0.9, // share of bill covered by solar
+    years: 25,
+    utilityInflation: 0.03,
+    pricePerKwh: 0.16,
+    sunHours: 4.5,
+    disclaimer:
+      "Indicative figures assuming 90% bill offset, 4.5 peak sun hours and 3% yearly utility price increase. Actual savings vary by roof, location, usage and tariff.",
+  },
+
+  features: {
+    title: "Engineered for every rooftop",
+    subtitle: "Built to handle the sun, storms and seasons you live with.",
+    items: [
+      { title: "Installed in a single day", text: "Survey, design, install. Our certified crews make going solar as easy as 1, 2, 3.", image: img("1624397640148-949b1732bb0a", 900) },
+      { title: "Tier-1 panels and inverters", text: "Premium hardware built for decades of reliable output in any weather.", image: img("1559302504-64aae6ca6b6d", 900) },
+      { title: "Track your energy live", text: "See production, usage and savings in real time from our app.", image: img("1509391366360-2e959784a276", 900) },
+      { title: "Backed by expert crews", text: "Local, licensed installers who handle permits, inspections and grid connection.", image: img("1542336391-ae2936d8efe4", 900) },
+    ],
+  },
+
+  financing: {
+    title: "Start saving from the first day",
+    subtitle: "Flexible ways to go solar, designed around your budget.",
+    background: img("1508514177221-188b1cf16e9d", 2000),
+    plans: [
+      { id: "loan", label: "Solar loan", from: "89", unit: "/month", badge: "No upfront payment required", points: ["Own your system from day one", "Fixed low monthly payments", "Terms from 5 to 20 years"], note: "Subject to credit approval" },
+      { id: "cash", label: "Pay upfront", from: "8,900", unit: " one-time", badge: "Highest lifetime savings", points: ["Fastest payback period", "Full ownership and incentives", "Typical payback in 6–8 years"], note: "Price varies by system size" },
+      { id: "lease", label: "Lease", from: "69", unit: "/month", badge: "Maintenance included", points: ["$0 down to get started", "Monitoring and repairs covered", "Option to buy out anytime"], note: "Subject to approval by leasing partners" },
+    ],
+    cta: { label: "Apply", href: "#quote" },
+  },
+
+  testimonials: {
+    title: "Real homes. Real savings.",
+    items: [
+      { quote: "Our bill dropped by almost 90% the first month. The crew was fast, tidy and friendly.", name: "Sarah" },
+      { quote: "I love checking the app and seeing the panels pay for themselves. Would recommend to anyone.", name: "James" },
+      { quote: "Financing was simple and we paid nothing upfront. Best home upgrade we've made.", name: "Amara" },
+      { quote: "Install took one day. Power has been rock solid even through the storms.", name: "Daniel" },
+    ],
+  },
+
+  quote: {
+    title: ["Ready to make", "the switch?"],
+    subtitle: "Leave your number and we'll get in touch with a free quote.",
+    button: "I'm interested",
+    image: img("1611365892117-00ac5ef43c90", 2400),
+  },
+
+  footer: {
+    columns: [
+      { title: "Solutions", links: ["Residential", "Commercial", "Battery storage"] },
+      { title: "Company", links: ["About us", "Projects", "Careers"] },
+      { title: "Support", links: ["Contact", "Warranty", "FAQ"] },
+    ],
+  },
+} as const;
+
+export type Site = typeof site;
