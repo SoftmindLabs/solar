@@ -36,10 +36,10 @@ export function Financing() {
             <AnimatePresence mode="wait">
               <motion.div key={plan.id} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.25 }}>
                 <p className="mt-8 text-xl text-ink/60">Starts from</p>
-                <p className="mt-1 flex items-baseline gap-1">
-                  <span className="font-[family-name:var(--font-display)] text-3xl font-semibold">{site.currency}</span>
-                  <span className="font-[family-name:var(--font-display)] text-6xl font-semibold tracking-tight">{plan.from}</span>
-                  <span className="text-3xl text-ink/60">{plan.unit}</span>
+                <p className="mt-1 flex flex-wrap items-baseline gap-x-2">
+                  <span className="font-[family-name:var(--font-display)] text-2xl font-semibold md:text-3xl">{site.currency}</span>
+                  <span className="font-[family-name:var(--font-display)] text-5xl font-semibold tracking-tight md:text-6xl">{plan.from}</span>
+                  <span className="text-2xl text-ink/60 md:text-3xl">{plan.unit}</span>
                 </p>
                 <p className="mt-6 flex items-center gap-2 rounded-lg bg-leaf-100/60 px-4 py-3 text-xl text-leaf">
                   <span aria-hidden>⚡</span> {plan.badge}

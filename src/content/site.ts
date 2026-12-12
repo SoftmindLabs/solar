@@ -5,7 +5,7 @@ const img = (id: string, w = 1600) => `https://images.unsplash.com/photo-${id}?w
 
 export const site = {
   brand: "Soolar",
-  currency: "$",
+  currency: "GH₵",
   phone: "+1 (555) 010-2030",
   email: "hello@soolar.example",
 
@@ -48,15 +48,15 @@ export const site = {
     title: ["Shine more,", "save more!"],
     subtitle: "See what solar could save you on your electricity bill.",
     question: "What's your average monthly electric bill?",
-    min: 50,
-    max: 500,
-    step: 10,
-    defaultBill: 180,
+    min: 100,
+    max: 3000,
+    step: 50,
+    defaultBill: 600,
     // assumptions used by the calculator
     offset: 0.9, // share of bill covered by solar
     years: 25,
     utilityInflation: 0.03,
-    pricePerKwh: 0.16,
+    pricePerKwh: 2.0, // GH₵ per kWh — PLACEHOLDER, set to current ECG tariff
     sunHours: 4.5,
     disclaimer:
       "Indicative figures assuming 90% bill offset, 4.5 peak sun hours and 3% yearly utility price increase. Actual savings vary by roof, location, usage and tariff.",
@@ -78,9 +78,9 @@ export const site = {
     subtitle: "Flexible ways to go solar, designed around your budget.",
     background: img("1508514177221-188b1cf16e9d", 2000),
     plans: [
-      { id: "loan", label: "Solar loan", from: "89", unit: "/month", badge: "No upfront payment required", points: ["Own your system from day one", "Fixed low monthly payments", "Terms from 5 to 20 years"], note: "Subject to credit approval" },
-      { id: "cash", label: "Pay upfront", from: "8,900", unit: " one-time", badge: "Highest lifetime savings", points: ["Fastest payback period", "Full ownership and incentives", "Typical payback in 6–8 years"], note: "Price varies by system size" },
-      { id: "lease", label: "Lease", from: "69", unit: "/month", badge: "Maintenance included", points: ["$0 down to get started", "Monitoring and repairs covered", "Option to buy out anytime"], note: "Subject to approval by leasing partners" },
+      { id: "loan", label: "Solar loan", from: "1,100", unit: "/month", badge: "No upfront payment required", points: ["Own your system from day one", "Fixed low monthly payments", "Terms from 5 to 20 years"], note: "Subject to credit approval" },
+      { id: "cash", label: "Pay upfront", from: "110,000", unit: " one-time", badge: "Highest lifetime savings", points: ["Fastest payback period", "Full ownership and incentives", "Typical payback in 6–8 years"], note: "Price varies by system size" },
+      { id: "lease", label: "Lease", from: "850", unit: "/month", badge: "Maintenance included", points: ["Nothing down to get started", "Monitoring and repairs covered", "Option to buy out anytime"], note: "Subject to approval by leasing partners" },
     ],
     cta: { label: "Apply", href: "#quote" },
   },
