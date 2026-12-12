@@ -31,7 +31,11 @@ export const site = {
     title: "The smarter way to power your home",
     subtitle: "Solar designed, installed and monitored for you from day one.",
     cta: { label: "Get a free quote", href: "#quote" },
-    image: img("1613665813446-82a78c468a1d", 2400),
+    // slideshow order; local files go in /public. `mobile` = optional portrait crop used on phones.
+    slides: [
+      { src: img("1613665813446-82a78c468a1d", 2400) },
+      { src: "/solar.jpg", mobile: "/solar-mobile.jpg" },
+    ],
   },
 
   stats: {
