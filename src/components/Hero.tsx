@@ -9,9 +9,11 @@ export function Hero() {
     // photo stays clear. Desktop: button near the bottom.
     <section id="top" className="relative flex min-h-svh flex-col items-center overflow-hidden bg-night text-cream">
       <HeroSlides slides={slides} />
-      <div className="absolute inset-0 bg-linear-to-b from-night/80 via-night/35 via-45% to-night/30 md:via-night/25 md:via-50% md:to-night/80" />
+      {/* phones: darker through the middle where the text sits; desktop: unchanged */}
+      <div className="absolute inset-0 bg-linear-to-b from-night/60 via-night/55 via-50% to-night/30 md:from-night/80 md:via-night/25 md:to-night/80" />
 
-      <div className="relative z-10 mx-auto max-w-5xl px-6 pt-28 text-center md:pt-36">
+      {/* phones: text centred in the space between header and button; desktop: fixed top padding */}
+      <div className="relative z-10 mx-auto flex max-w-5xl flex-1 flex-col justify-center px-6 pb-6 pt-20 text-center md:block md:flex-none md:pb-0 md:pt-36">
         <Reveal>
           <h1 className="h-display text-[clamp(2.25rem,6vw,4.5rem)]">{title}</h1>
         </Reveal>
