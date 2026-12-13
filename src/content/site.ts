@@ -4,23 +4,23 @@
 const img = (id: string, w = 1600) => `https://images.unsplash.com/photo-${id}?w=${w}&q=80&auto=format&fit=crop`;
 
 export const site = {
-  brand: "Soolar",
+  brand: "CGE Solar",
   currency: "GH₵",
-  phone: "+1 (555) 010-2030",
-  email: "hello@soolar.example",
+  phone: "+233 20 000 0000", // PLACEHOLDER,
+  email: "hello@cgesolar.example",
 
   nav: {
     links: [
-      { label: "Residential", href: "#features" },
-      { label: "Savings", href: "#savings" },
-      { label: "Financing", href: "#financing" },
+      { label: "Residential", href: "/#features" },
+      { label: "Savings", href: "/#savings" },
+      { label: "Financing", href: "/#financing" },
     ],
     dropdown: {
       label: "About us",
       items: [
-        { label: "Our team", href: "#" },
-        { label: "Projects", href: "#" },
-        { label: "Reviews", href: "#reviews" },
+        { label: "Our team", href: "/about#team" },
+        { label: "Projects", href: "/about#projects" },
+        { label: "Reviews", href: "/#reviews" },
         { label: "Contact", href: "#quote" },
       ],
     },
@@ -104,6 +104,53 @@ export const site = {
     subtitle: "Leave your number and we'll get in touch with a free quote.",
     button: "I'm interested",
     image: img("1611365892117-00ac5ef43c90", 2400),
+  },
+
+  // About page (/about). PLACEHOLDER copy, team and projects: replace with real details.
+  about: {
+    hero: {
+      title: "Powering Ghanaian homes with the sun",
+      subtitle: "Local engineers bringing clean, reliable power to families across Ghana.",
+      image: img("1508514177221-188b1cf16e9d", 2400),
+    },
+    story: {
+      eyebrow: "Our story",
+      title: "Started in Accra, built for every home",
+      paragraphs: [
+        "We started in 2016 with a simple idea: power cuts and rising bills shouldn't decide how a family lives. A small team of engineers began fitting rooftop systems for neighbours in Accra.",
+        "Today we design, install and look after solar systems for homes across Ghana, using quality panels and batteries and crews we train ourselves.",
+        "Every system is sized to your home, installed properly and backed by people you can call.",
+      ],
+      image: img("1624397640148-949b1732bb0a", 1400),
+    },
+    values: {
+      title: "What we stand for",
+      items: [
+        { icon: "sun", title: "Quality panels", text: "Tier-1 panels, inverters and batteries built to last in Ghana's heat." },
+        { icon: "shield", title: "Honest pricing", text: "Clear quotes with no hidden costs, and savings estimates you can trust." },
+        { icon: "leaf", title: "Local installers", text: "Our own trained crews, from survey to switch-on." },
+        { icon: "bolt", title: "Support for 25 years", text: "Monitoring, maintenance and a team that answers the phone." },
+      ],
+    },
+    team: {
+      title: "Meet the team",
+      subtitle: "The people who design, install and look after your system.",
+      members: [
+        { name: "Kwame Mensah", role: "Founder & CEO" },
+        { name: "Akosua Boateng", role: "Head of Operations" },
+        { name: "Kofi Asante", role: "Lead Engineer" },
+        { name: "Efua Owusu", role: "Customer Success" },
+      ],
+    },
+    projects: {
+      title: "Recent projects",
+      subtitle: "A few of the homes we've powered.",
+      items: [
+        { image: "/solar.jpg", place: "East Legon, Accra", detail: "8 kW system with battery backup" },
+        { image: img("1613665813446-82a78c468a1d", 1200), place: "Kumasi", detail: "5 kW rooftop system" },
+        { image: img("1509391366360-2e959784a276", 1200), place: "Tema", detail: "12 kW system for a family home" },
+      ],
+    },
   },
 
   footer: {

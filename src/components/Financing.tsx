@@ -42,7 +42,7 @@ export function Financing() {
                   <span className="text-2xl text-ink/60 md:text-3xl">{plan.unit}</span>
                 </p>
                 <p className="mt-6 flex items-center gap-2 rounded-lg bg-leaf-100/60 px-4 py-3 text-xl text-leaf">
-                  <span aria-hidden>⚡</span> {plan.badge}
+                  {plan.badge}
                 </p>
                 <ul className="mt-6 space-y-2 text-lg">
                   {plan.points.map((pt) => (

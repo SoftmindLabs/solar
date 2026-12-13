@@ -1,8 +1,11 @@
+import Image from "next/image";
+import { site } from "@/content/site";
+
 const grad = (id: string) => (
   <defs>
     <linearGradient id={id} x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stopColor="#FDE68A" />
-      <stop offset="1" stopColor="#F97316" />
+      <stop offset="0" stopColor="#DDAE43" />
+      <stop offset="1" stopColor="#DDAE43" />
     </linearGradient>
   </defs>
 );
@@ -29,17 +32,15 @@ export function StatIcon({ name }: { name: string }) {
   }
 }
 
-export function Logo({ className = "" }: { className?: string }) {
+/** Brand logo artwork (trimmed from public/logo2.png). Use variant="light" on dark backgrounds. */
+export function Logo({ variant = "dark", className = "" }: { variant?: "dark" | "light"; className?: string }) {
   return (
-    <span className={`inline-flex items-center gap-2 font-[family-name:var(--font-display)] text-2xl font-semibold tracking-tight ${className}`}>
-      <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden>
-        {grad("logo")}
-        <circle cx="12" cy="12" r="5" fill="url(#logo)" />
-        {[0, 60, 120, 180, 240, 300].map((a) => (
-          <rect key={a} x="11" y="0.5" width="2" height="4" rx="1" fill="url(#logo)" transform={`rotate(${a} 12 12)`} />
-        ))}
-      </svg>
-      soolar
-    </span>
+    <Image
+      src={variant === "light" ? "/logo-full-white.png" : "/logo-full.png"}
+      alt={site.brand}
+      width={754}
+      height={283}
+      className={`h-10 w-auto ${className}`}
+    />
   );
 }

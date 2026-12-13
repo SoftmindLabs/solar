@@ -39,7 +39,7 @@ export function SavingsCalculator() {
               [&::-webkit-slider-runnable-track]:h-10 [&::-webkit-slider-runnable-track]:rounded-full
               [&::-webkit-slider-thumb]:mt-0 [&::-webkit-slider-thumb]:h-10 [&::-webkit-slider-thumb]:w-14 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-white [&::-webkit-slider-thumb]:shadow-md
               [&::-moz-range-thumb]:h-10 [&::-moz-range-thumb]:w-14 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:bg-white"
-            style={{ background: `linear-gradient(to right, #066546 ${pct}%, #d6efe2 ${pct}%)` }}
+            style={{ background: `linear-gradient(to right, var(--color-leaf) ${pct}%, var(--color-leaf-100) ${pct}%)` }}
           />
         </Reveal>
 

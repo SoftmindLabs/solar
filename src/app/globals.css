@@ -1,19 +1,21 @@
 @import "tailwindcss";
 
-/* Design tokens — derived from the reference capture, re-themed for solar */
+/* Design tokens — CGE Solar brand colours (see public/CGE_color_codes.png).
+   Names kept from the first build: "sun" = Solar Green (primary), "night"/"ink" = Deep Charcoal,
+   "sand" = Warm White, "gold" = Solar Gold, "leaf" = dark brand green for the savings panel. */
 @theme {
-  --color-cream: #fbfaf7;
-  --color-sand: #f6f4ee;
-  --color-ink: #18181b;
-  --color-night: #0f0e26;
-  --color-sun-50: #fff7ed;
-  --color-sun-100: #ffedd5;
-  --color-sun: #f97316;
-  --color-sun-600: #ea580c;
-  --color-gold: #f3d690;
-  --color-leaf: #066546;
-  --color-leaf-50: #ebfdf5;
-  --color-leaf-100: #d6efe2;
+  --color-cream: #f8f7f2;
+  --color-sand: #f2f0e7;
+  --color-ink: #252b27;
+  --color-night: #252b27;
+  --color-sun-50: #edf8ee;
+  --color-sun-100: #d6f0da;
+  --color-sun: #16a82c;
+  --color-sun-600: #12872a;
+  --color-gold: #ddae43;
+  --color-leaf: #0e6b1f;
+  --color-leaf-50: #eef7ef;
+  --color-leaf-100: #d8eedb;
 
   --font-display: "Clash Grotesk", "DM Sans", sans-serif;
   --font-sans: var(--font-dm-sans), -apple-system, sans-serif;

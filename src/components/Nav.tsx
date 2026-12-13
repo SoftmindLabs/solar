@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { site } from "@/content/site";
+import Link from "next/link";
 import { Logo } from "./Icons";
 
 const Chevron = ({ open }: { open?: boolean }) => (
@@ -38,7 +39,7 @@ export function Nav() {
   return (
     <header className={`fixed inset-x-0 top-5 z-50 px-5 transition-transform duration-300 ${hidden && !menuOpen ? "-translate-y-[calc(100%+2rem)]" : ""}`}>
       <nav className="relative mx-auto flex h-15 items-center justify-between rounded-[30px] bg-white py-4 pl-7 pr-2 shadow-[0_2px_8px_rgba(0,0,0,0.1)]">
-        <a href="#top" aria-label={site.brand} className="text-ink"><Logo /></a>
+        <Link href="/" aria-label={site.brand} className="text-ink"><Logo /></Link>
 
         <ul className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-2 lg:flex">
           {site.nav.links.map((l) => (

@@ -1,0 +1,119 @@
+import Image from "next/image";
+import { site } from "@/content/site";
+import { Reveal } from "./ui";
+import { StatIcon } from "./Icons";
+
+const { hero, story, values, team, projects } = site.about;
+
+/** Shorter hero than the homepage (about 60% of the screen) so the story shows sooner. */
+export function AboutHero() {
+  return (
+    <section className="relative flex min-h-[60svh] items-end overflow-hidden bg-night text-cream">
+      <Image src={hero.image} alt="" fill preload sizes="100vw" quality={80} className="object-cover" />
+      <div className="absolute inset-0 bg-linear-to-b from-night/70 via-night/40 to-night/80" />
+      <div className="relative z-10 mx-auto w-full max-w-5xl px-6 pb-16 pt-36 text-center md:pb-24">
+        <Reveal>
+          <h1 className="h-display text-[clamp(2.25rem,6vw,4.5rem)]">{hero.title}</h1>
+        </Reveal>
+        <Reveal delay={0.15}>
+          <p className="mx-auto mt-4 max-w-2xl text-base font-medium sm:text-lg md:mt-5 md:text-xl">{hero.subtitle}</p>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+export function Story() {
+  return (
+    <section className="bg-cream py-24">
+      <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 md:grid-cols-2 md:gap-16">
+        <Reveal className="relative aspect-4/3 overflow-hidden rounded-3xl md:order-2">
+          <Image src={story.image} alt="" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
+        </Reveal>
+        <Reveal delay={0.1}>
+          <p className="text-lg font-semibold uppercase tracking-wide text-sun">{story.eyebrow}</p>
+          <h2 className="h-display mt-3 text-4xl md:text-5xl">{story.title}</h2>
+          <div className="mt-6 space-y-4 text-lg text-ink/70">
+            {story.paragraphs.map((p) => <p key={p}>{p}</p>)}
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+export function Values() {
+  return (
+    <section className="bg-sand py-24">
+      <div className="mx-auto max-w-7xl px-6">
+        <Reveal><h2 className="h-display text-center text-4xl md:text-5xl">{values.title}</h2></Reveal>
+        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {values.items.map((v, i) => (
+            <Reveal key={v.title} delay={i * 0.1} className="h-full">
+              <div className="h-full rounded-3xl bg-white p-8 shadow-[0_2px_8px_rgba(0,0,0,0.06)]">
+                <StatIcon name={v.icon} />
+                <h3 className="mt-5 text-xl font-semibold">{v.title}</h3>
+                <p className="mt-2 text-ink/65">{v.text}</p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const initials = (name: string) => name.split(" ").map((w) => w[0]).join("");
+
+/** Placeholder avatars (initials) until real team photos are added. */
+export function Team() {
+  return (
+    <section id="team" className="scroll-mt-24 bg-cream py-24">
+      <div className="mx-auto max-w-7xl px-6">
+        <Reveal className="text-center">
+          <h2 className="h-display text-4xl md:text-5xl">{team.title}</h2>
+          <p className="mt-4 text-xl text-ink/60">{team.subtitle}</p>
+        </Reveal>
+        <div className="mt-12 grid grid-cols-2 gap-6 lg:grid-cols-4">
+          {team.members.map((m, i) => (
+            <Reveal key={m.name} delay={i * 0.1} className="text-center">
+              <div className="mx-auto grid aspect-square w-full max-w-56 place-items-center rounded-3xl bg-linear-to-br from-gold/15 to-gold/40 font-[family-name:var(--font-display)] text-5xl font-semibold text-sun-600">
+                {initials(m.name)}
+              </div>
+              <h3 className="mt-4 text-lg font-semibold md:text-xl">{m.name}</h3>
+              <p className="text-ink/60">{m.role}</p>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function Projects() {
+  return (
+    <section id="projects" className="scroll-mt-24 bg-sand py-24">
+      <div className="mx-auto max-w-7xl px-6">
+        <Reveal className="text-center">
+          <h2 className="h-display text-4xl md:text-5xl">{projects.title}</h2>
+          <p className="mt-4 text-xl text-ink/60">{projects.subtitle}</p>
+        </Reveal>
+        <div className="mt-12 grid gap-6 md:grid-cols-3">
+          {projects.items.map((p, i) => (
+            <Reveal key={p.place} delay={i * 0.1}>
+              <article className="overflow-hidden rounded-3xl bg-white shadow-[0_2px_8px_rgba(0,0,0,0.06)]">
+                <div className="relative aspect-4/3">
+                  <Image src={p.image} alt={`Solar installation in ${p.place}`} fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover" />
+                </div>
+                <div className="p-6">
+                  <h3 className="text-xl font-semibold">{p.place}</h3>
+                  <p className="mt-1 text-ink/60">{p.detail}</p>
+                </div>
+              </article>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
