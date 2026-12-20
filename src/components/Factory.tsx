@@ -33,16 +33,16 @@ export function Factory() {
         </p>
       </Reveal>
 
-      <div className="flex w-full flex-col items-center gap-10">
-        <div ref={track} className="no-scrollbar flex w-full snap-x snap-mandatory gap-6 overflow-x-auto scroll-px-6 px-6 md:scroll-px-[60px] md:px-[60px]">
+      <div className="flex w-full flex-col items-center gap-0 md:gap-10">
+        <div ref={track} className="no-scrollbar flex w-full snap-x snap-mandatory gap-5 overflow-x-auto scroll-px-6 md:gap-6 px-6 md:scroll-px-[60px] md:px-[60px]">
           {points.map((p, i) => (
             <Reveal key={p.text} delay={i * 0.08} className="shrink-0 snap-start">
-              <article className="relative h-[480px] w-[85vw] max-w-[400px] overflow-hidden rounded-[16px] bg-brand-800 text-cream md:w-[400px]">
-                <div className="relative h-[400px] w-full">
+              <article className="relative h-[358px] w-[300px] overflow-hidden rounded-[16px] bg-brand-800 text-cream md:h-[480px] md:w-[400px]">
+                <div className="relative h-[298px] w-full md:h-[400px]">
                   <Image src={p.image} alt="" fill sizes="400px" className="object-cover" />
                   <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-brand-800" />
                 </div>
-                <h3 className="absolute inset-x-0 bottom-0 px-10 pb-10 text-[24px] leading-[31.2px] font-semibold">{p.text}</h3>
+                <h3 className="absolute inset-x-0 bottom-0 px-6 pb-6 text-[19px] leading-[25px] font-semibold md:px-10 md:pb-10 md:text-[24px] md:leading-[31.2px]">{p.text}</h3>
               </article>
             </Reveal>
           ))}

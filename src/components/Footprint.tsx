@@ -20,13 +20,13 @@ export function Footprint() {
       </Reveal>
 
       {/* Globe stage — 1366 wide, cropped to 505 tall, bleeding past the edges. */}
-      <div className="relative mx-auto mt-6 h-[210px] w-full max-w-[1366px] overflow-hidden md:mt-8 md:h-[505px]">
+      <div className="relative -mx-6 mt-6 h-[215px] overflow-hidden md:mx-auto md:mt-8 md:h-[505px] md:w-full md:max-w-[1366px]">
         {/* eslint-disable-next-line @next/next/no-img-element -- a static decorative SVG; next/image would not optimise it */}
         <img
           src="/globe.svg"
           alt=""
           aria-hidden
-          className="pointer-events-none absolute inset-x-0 top-0 h-full w-full select-none object-contain md:h-[635px] md:object-cover"
+          className="pointer-events-none absolute inset-0 h-full w-full select-none object-cover md:h-[635px]"
         />
       </div>
 
