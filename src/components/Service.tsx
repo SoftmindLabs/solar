@@ -10,9 +10,23 @@ const { title, promises, directions } = home.service;
 const places = home.findUs.places;
 const mapsUrl = (q: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
 
+const Chevron = () => (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+    strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <path d="m6 9 6 6 6-6" />
+  </svg>
+);
+
+const Pin = () => (
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+    strokeWidth="1.8" strokeLinejoin="round" aria-hidden className="shrink-0">
+    <path d="m12 2 10 10-10 10L2 12 12 2z" /><path d="m9.5 14 5-4-2.5 5.5" />
+  </svg>
+);
+
 const Wrench = () => (
-  <span className="grid h-[72px] w-[72px] place-items-center rounded-full bg-orange text-white">
-    <svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+  <span className="grid h-[64px] w-[64px] place-items-center rounded-full bg-orange text-white md:h-[72px] md:w-[72px]">
+    <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden className="md:h-[34px] md:w-[34px]">
       <path d="M21.7 18.6 13.4 10.3a5.5 5.5 0 0 0-7-7l3.6 3.6-2.1 2.1L4.3 5.4a5.5 5.5 0 0 0 7 7l8.3 8.3a1.5 1.5 0 0 0 2.1-2.1z" />
     </svg>
   </span>
@@ -46,34 +60,37 @@ export function Service() {
           </h2>
         </Reveal>
 
-        <div className="no-scrollbar -mx-6 mt-15 flex snap-x snap-mandatory gap-8 overflow-x-auto px-6 md:mx-0 md:grid md:grid-cols-3 md:gap-0 md:overflow-visible md:px-0">
+        <div className="no-scrollbar -mx-6 mt-15 flex snap-x snap-mandatory gap-5 overflow-x-auto px-6 md:mx-0 md:grid md:grid-cols-3 md:gap-0 md:overflow-visible md:px-0">
           {promises.map((p, i) => (
             <Reveal key={p.title} delay={i * 0.08}
-              className={`w-[260px] shrink-0 snap-start border-ink/10 md:w-auto md:px-10 ${i > 0 ? "md:border-l" : "md:pl-0"} ${i === promises.length - 1 ? "md:pr-0" : ""}`}>
-              <h3 className="text-2xl font-semibold leading-tight tracking-tight md:text-[30px]">{p.title}</h3>
-              <p className="mt-4 text-lg text-ink/55 md:text-xl">{p.text}</p>
+              className={`w-[260px] shrink-0 snap-start border-ink/10 md:w-auto md:border-r-0 md:px-10 md:pr-10 ${i > 0 ? "md:border-l" : "md:pl-0"} ${i === promises.length - 1 ? "md:pr-0" : "max-md:border-r max-md:pr-7"}`}>
+              <h3 className="text-[19px] font-semibold leading-[24px] tracking-tight md:text-[30px] md:leading-tight">{p.title}</h3>
+              <p className="mt-3 text-[15px] leading-relaxed text-ink/55 md:mt-4 md:text-xl">{p.text}</p>
             </Reveal>
           ))}
         </div>
-        <RailProgress />
 
-        <div className="mt-15 flex flex-wrap items-center gap-3">
-          <span className="rounded-full bg-white px-5 py-2.5 text-base font-semibold">{home.findUs.country}</span>
-          <span className="rounded-full bg-white px-5 py-2.5 text-base font-semibold">All regions</span>
+        <div className="no-scrollbar -mx-6 mt-9 flex items-center gap-3.5 overflow-x-auto px-6 md:mx-0 md:mt-15 md:flex-wrap md:px-0">
+          {[home.findUs.country, "All regions"].map((t) => (
+            <span key={t} className="flex h-[46px] min-w-[168px] shrink-0 items-center justify-between gap-2 rounded-full bg-white px-5 text-[15px] font-semibold md:min-w-0 md:justify-start md:text-base">
+              {t} <Chevron />
+            </span>
+          ))}
         </div>
       </div>
 
       <div ref={track}
-        className="no-scrollbar mt-8 flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-px-6 px-6 md:scroll-px-[60px] md:px-[60px]">
+        className="no-scrollbar mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto md:gap-6 scroll-px-6 px-6 md:scroll-px-[60px] md:px-[60px]">
         {places.map((p, i) => (
           <Reveal key={p.name} delay={Math.min(i * 0.04, 0.3)} className="snap-start">
-            <article className="flex h-[387px] w-[300px] flex-col rounded-[16px] bg-white p-7 md:w-[360px] md:p-10 shadow-[0_1px_2px_0_rgba(15,14,37,0.05)]">
+            <article className="flex h-[300px] w-[300px] flex-col rounded-[16px] bg-white p-6 md:h-[387px] md:w-[360px] md:p-10 shadow-[0_1px_2px_0_rgba(15,14,37,0.05)]">
               <Wrench />
-              <h3 className="mt-8 text-2xl font-semibold leading-tight tracking-tight md:text-[30px]">{p.name}</h3>
-              <p className="mt-3 text-lg text-ink/55">{p.area}</p>
+              <h3 className="mt-6 text-[22px] font-semibold leading-[27px] tracking-tight md:mt-8 md:text-[30px] md:leading-tight">{p.name}</h3>
+              <p className="mt-2 text-[15px] text-ink/55 md:mt-3 md:text-lg">{p.area}</p>
               <a href={mapsUrl(`${p.name} ${p.area}`)} target="_blank" rel="noreferrer"
-                className="mt-auto inline-flex w-fit items-center gap-2.5 rounded-[999px] bg-sand px-4 py-2 text-base font-semibold text-ink transition hover:bg-cream">
-                {directions}
+                className="mt-auto flex h-[52px] items-center justify-center gap-2.5 rounded-[999px] bg-sand px-4 text-[15px] font-semibold text-ink transition hover:bg-cream md:h-auto md:w-fit md:px-4 md:py-2 md:text-base">
+                <span className="order-2 md:order-1"><Pin /></span>
+                <span className="order-1 md:order-2">{directions}</span>
               </a>
             </article>
           </Reveal>

@@ -20,24 +20,24 @@ export function Footprint() {
       </Reveal>
 
       {/* Globe stage — 1366 wide, cropped to 505 tall, bleeding past the edges. */}
-      <div className="relative mx-auto mt-8 h-[320px] w-full max-w-[1366px] md:h-[505px]">
+      <div className="relative mx-auto mt-6 h-[210px] w-full max-w-[1366px] overflow-hidden md:mt-8 md:h-[505px]">
         {/* eslint-disable-next-line @next/next/no-img-element -- a static decorative SVG; next/image would not optimise it */}
         <img
           src="/globe.svg"
           alt=""
           aria-hidden
-          className="pointer-events-none absolute inset-x-0 top-0 h-[635px] w-full select-none object-cover"
+          className="pointer-events-none absolute inset-x-0 top-0 h-full w-full select-none object-contain md:h-[635px] md:object-cover"
         />
       </div>
 
-      <div className="relative mx-auto mt-6 grid max-w-[1247px] grid-cols-2 gap-y-8 px-6 md:flex md:flex-wrap md:justify-between md:px-0">
+      <div className="relative mx-auto mt-8 grid max-w-[1247px] grid-cols-2 gap-y-6 px-6 md:mt-6 md:flex md:flex-wrap md:justify-between md:px-0">
         {stats.map((s, i) => (
           <Reveal key={s.label} delay={i * 0.1}
-            className={`flex flex-col items-center border-brand/15 md:min-w-[140px] md:flex-1 md:border-0 ${i % 2 === 0 ? "max-md:border-r" : ""} ${i < 2 ? "max-md:border-b max-md:pb-8" : ""}`}>
-            <p className="font-[family-name:var(--font-display)] text-[32px] leading-none font-semibold tracking-[-0.88px] text-brand md:text-[44px] md:leading-[44px]">
+            className={`flex flex-col items-center border-brand/15 md:min-w-[140px] md:flex-1 md:border-0 ${i % 2 === 0 ? "max-md:border-r" : ""} ${i < 2 ? "max-md:border-b max-md:pb-6" : ""}`}>
+            <p className="font-[family-name:var(--font-display)] text-[24px] leading-none font-semibold tracking-[-0.88px] text-brand md:text-[44px] md:leading-[44px]">
               <CountUp value={s.value} suffix={"suffix" in s ? s.suffix : ""} />
             </p>
-            <p className="mt-1 text-[20px] leading-[30px] text-ink/60">{s.label}</p>
+            <p className="mt-1.5 text-[15px] leading-[22px] text-ink/60 md:mt-1 md:text-[20px] md:leading-[30px]">{s.label}</p>
           </Reveal>
         ))}
       </div>

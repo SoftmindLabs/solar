@@ -7,21 +7,25 @@ export function Testimonials() {
   const { title, items } = site.testimonials;
   const loop = [...items, ...items]; // duplicated for a seamless marquee
   return (
-    <section id="reviews" className="overflow-hidden bg-[linear-gradient(180deg,#f2f1f6_0%,#fbfaf9_295px,#fbfaf9_100%)] py-[60px] md:py-[90px]">
+    <section id="reviews" className="overflow-hidden bg-[linear-gradient(180deg,#f2f1f6_0%,#fbfaf9_110px,#fbfaf9_100%)] py-[60px] md:bg-[linear-gradient(180deg,#f2f1f6_0%,#fbfaf9_295px,#fbfaf9_100%)] md:py-[90px]">
       <BandDefs />
       <Reveal className="flex items-center justify-center">
         <DiamondBand className="hidden h-[60px] min-w-0 flex-1 md:block" />
-        <h2 className="h-display w-full px-6 text-left text-[28px] leading-[36px] md:w-auto md:shrink-0 md:text-center md:text-[56px] md:leading-[60px]">{title}</h2>
+        <h2 className="h-display w-full px-6 text-left text-[28px] leading-[36px] md:w-auto md:shrink-0 md:text-center md:text-[56px] md:leading-[60px]">
+          {title.split(/(?<=\.)\s+/).map((line) => (
+            <span key={line} className="block md:inline">{line} </span>
+          ))}
+        </h2>
         <DiamondBand className="hidden h-[60px] min-w-0 flex-1 md:block" />
       </Reveal>
-      <div className="mt-15 flex w-max animate-marquee gap-5">
+      <div className="mt-8 flex w-max animate-marquee gap-6 md:mt-15 md:gap-5">
         {loop.map((t, i) => (
           <figure key={i} aria-hidden={i >= items.length}
-            className="flex h-[360px] w-[min(85vw,610px)] shrink-0 flex-col items-center justify-center gap-5 rounded-[24px] bg-white px-8 text-center md:px-[68px]">
+            className="flex h-[360px] w-[272px] shrink-0 md:w-[min(85vw,610px)] flex-col items-center justify-center gap-5 rounded-[24px] bg-white px-8 text-center md:px-[68px]">
             <blockquote className="font-[family-name:var(--font-hand)] text-2xl leading-snug md:text-[36px]">
               &ldquo;{t.quote}&rdquo;
             </blockquote>
-            <figcaption className="text-2xl font-semibold text-brand">{t.name}</figcaption>
+            <figcaption className="text-lg font-semibold text-brand md:text-2xl">{t.name}</figcaption>
           </figure>
         ))}
       </div>
