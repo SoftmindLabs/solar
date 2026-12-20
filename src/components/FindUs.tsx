@@ -37,7 +37,7 @@ export function FindUs({ heading = title }: { heading?: string | readonly string
               {/* The two pickers split the row on phones, as in the reference */}
               <div className="flex items-center gap-3">
                 <span className="flex h-[56px] flex-1 items-center justify-between gap-2 rounded-full bg-cream px-5 text-[15px] font-semibold md:flex-none md:justify-start md:px-6 md:text-base">
-                  <span className="flex items-center gap-2"><span aria-hidden>🇬🇭</span> {country}</span>
+                  <span>{country}</span>
                   <SelectChevron />
                 </span>
                 <label className="sr-only" htmlFor="city">{cityLabel}</label>

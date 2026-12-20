@@ -27,12 +27,17 @@ export function Service() {
   const scroll = (dir: number) => track.current?.scrollBy({ left: dir * 384, behavior: "smooth" });
 
   return (
-    <section id="service" className="scroll-mt-24 bg-lilac pb-[60px] md:pb-[90px]">
-      {/* Full-bleed service-bay photo, fading into the band — as in the reference. */}
-      <div className="relative h-[260px] w-full md:h-[690px]">
+    <section id="service" className="relative z-0 scroll-mt-24 bg-lilac pb-[60px] md:pb-[90px]">
+      {/* One continuous photo. It starts above this section, behind the fading tail of
+          the Finance band, so the two sections read as a single image instead of two
+          photos butted together. Measured off the reference: 675px tall on phones
+          (305 of it above), 1350px from md up (700 above). */}
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 -top-[305px] h-[675px] overflow-hidden md:-top-[700px] md:h-[1350px]">
         <Image src={img(photo.installerCrew, 2000)} alt="" fill sizes="100vw" className="object-cover" />
-        <div className="absolute inset-x-0 bottom-0 h-3/5 bg-[linear-gradient(180deg,rgba(242,241,246,0)_0%,rgba(242,241,246,0.85)_55%,#f2f1f6_85%)]" />
+        <div className="absolute inset-x-0 bottom-0 h-[55%] bg-[linear-gradient(180deg,rgba(242,241,246,0)_0%,rgba(242,241,246,0.9)_62%,#f2f1f6_88%)]" />
       </div>
+      {/* Reserves the part of the photo that falls inside this section. */}
+      <div className="h-[370px] md:h-[650px]" />
 
       <div className="relative mx-auto -mt-16 max-w-[1320px] px-6 md:px-[60px]">
         <Reveal>
@@ -53,7 +58,7 @@ export function Service() {
         <RailProgress />
 
         <div className="mt-15 flex flex-wrap items-center gap-3">
-          <span className="rounded-full bg-white px-5 py-2.5 text-base font-semibold">🇬🇭 {home.findUs.country}</span>
+          <span className="rounded-full bg-white px-5 py-2.5 text-base font-semibold">{home.findUs.country}</span>
           <span className="rounded-full bg-white px-5 py-2.5 text-base font-semibold">All regions</span>
         </div>
       </div>

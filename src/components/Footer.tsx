@@ -58,8 +58,7 @@ export function Footer() {
         <div className="flex flex-wrap items-center justify-between gap-4 pb-6 text-[16px] leading-6 tracking-[-0.32px] text-cream/60">
           <span>© <Year /> {site.brand}. All rights reserved</span>
           <span className="flex items-center gap-1.5">
-            <span className="text-cream/90">🇬🇭</span>
-            <span className="font-medium">{site.footer.region}</span>
+                        <span className="font-medium">{site.footer.region}</span>
           </span>
         </div>
       </div>
