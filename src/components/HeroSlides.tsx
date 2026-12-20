@@ -58,14 +58,8 @@ export function HeroSlides({ slides, interval = 6000 }: { slides: readonly Slide
       {/* warm the next image so the crossfade never shows a blank frame */}
       {slides.length > 1 && <SlidePicture slide={slides[(index + 1) % slides.length]} hidden />}
 
-      {slides.length > 1 && (
-        <div className="absolute bottom-5 left-1/2 z-20 md:bottom-12 flex -translate-x-1/2 gap-2">
-          {slides.map((_, i) => (
-            <button key={i} onClick={() => setIndex(i)} aria-label={`Show slide ${i + 1}`} aria-current={i === index}
-              className={`h-2 rounded-full transition-all duration-300 ${i === index ? "w-8 bg-white" : "w-2 bg-white/50 hover:bg-white/80"}`} />
-          ))}
-        </div>
-      )}
+      {/* The reference hero is a single backdrop, so the slide dots are omitted;
+          slides still cross-fade on their own. */}
     </>
   );
 }

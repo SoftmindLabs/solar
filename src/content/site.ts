@@ -1,7 +1,7 @@
 // All homepage copy and settings live here — edit this file to rebrand.
 // NOTE: stats, prices and testimonials below are PLACEHOLDERS. Replace with real data before launch.
 
-const img = (id: string, w = 1600) => `https://images.unsplash.com/photo-${id}?w=${w}&q=80&auto=format&fit=crop`;
+import { img } from "./img";
 
 export const site = {
   brand: "CGE Solar",
@@ -11,20 +11,22 @@ export const site = {
 
   nav: {
     links: [
-      { label: "Residential", href: "/#features" },
-      { label: "Savings", href: "/#savings" },
-      { label: "Financing", href: "/#financing" },
+      { label: "Helios H5", href: "/helios" },
+      { label: "Storage & Backup", href: "/storage" },
+      { label: "Technology", href: "/technology" },
     ],
     dropdown: {
       label: "About us",
       items: [
-        { label: "Our team", href: "/about#team" },
-        { label: "Projects", href: "/about#projects" },
-        { label: "Reviews", href: "/#reviews" },
-        { label: "Contact", href: "#quote" },
+        { label: "Our story", href: "/about" },
+        { label: "Our team", href: "/leadership" },
+        { label: "Sustainability", href: "/esg" },
+        { label: "News & Blog", href: "/news" },
+        { label: "Support", href: "/support" },
+        { label: "Trust Centre", href: "/trust-centre" },
       ],
     },
-    cta: { label: "Book free survey", href: "#quote" },
+    cta: { label: "Book free survey", href: "/#quote" },
   },
 
   hero: {
@@ -70,10 +72,10 @@ export const site = {
     title: "Engineered for every rooftop",
     subtitle: "Built to handle the sun, storms and seasons you live with.",
     items: [
-      { title: "Installed in a single day", text: "Survey, design, install. Our certified crews make going solar as easy as 1, 2, 3.", image: img("1624397640148-949b1732bb0a", 900) },
-      { title: "Tier-1 panels and inverters", text: "Premium hardware built for decades of reliable output in any weather.", image: img("1559302504-64aae6ca6b6d", 900) },
-      { title: "Track your energy live", text: "See production, usage and savings in real time from our app.", image: img("1509391366360-2e959784a276", 900) },
-      { title: "Backed by expert crews", text: "Local, licensed installers who handle permits, inspections and grid connection.", image: img("1542336391-ae2936d8efe4", 900) },
+      { title: "Installed in a single day", text: "Survey, design, install. Going solar as easy as 1..2..3..", image: img("1624397640148-949b1732bb0a", 900) },
+      { title: "Tier-1 panels and inverters", text: "Premium hardware built for decades of reliable output.", image: img("1559302504-64aae6ca6b6d", 900) },
+      { title: "Track your energy live", text: "Live visibility of your production & savings on demand.", image: img("1509391366360-2e959784a276", 900) },
+      { title: "Backed by expert crews", text: "Licensed installers who handle permits and inspections.", image: img("1542336391-ae2936d8efe4", 900) },
     ],
   },
 
@@ -155,10 +157,38 @@ export const site = {
 
   footer: {
     columns: [
-      { title: "Solutions", links: ["Residential", "Commercial", "Battery storage"] },
-      { title: "Company", links: ["About us", "Projects", "Careers"] },
-      { title: "Support", links: ["Contact", "Warranty", "FAQ"] },
+      {
+        title: "Products",
+        links: [
+          { label: "Helios H5", href: "/helios" },
+          { label: "Storage & Backup", href: "/storage" },
+        ],
+      },
+      {
+        title: "Ecosystem",
+        links: [
+          { label: "Technology", href: "/technology" },
+          { label: "Coverage", href: "/#coverage" },
+        ],
+      },
+      {
+        title: "About us",
+        links: [
+          { label: "Our story", href: "/about" },
+          { label: "Our team", href: "/leadership" },
+          { label: "News & Blog", href: "/news" },
+          { label: "Support", href: "/support" },
+          { label: "Sustainability", href: "/esg" },
+          { label: "Trust Centre", href: "/trust-centre" },
+        ],
+      },
     ],
+    social: [
+      { label: "LinkedIn", href: "#" },
+      { label: "Facebook", href: "#" },
+      { label: "Instagram", href: "#" },
+    ],
+    region: "Ghana",
   },
 } as const;
 

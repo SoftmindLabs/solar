@@ -2,24 +2,51 @@ import { site } from "@/content/site";
 import { CountUp, Reveal } from "./ui";
 import { StatIcon } from "./Icons";
 
+/* Measured from the reference stats band:
+   section 1440×284, bg rgb(24,24,27), padding 20 44 60, inner max-width 1366, gaps 40 / 50
+   eyebrow 18 / 600 / uppercase (reference uses periwinkle; CGE green tint here)
+   value   30 / 600 / -0.6 / rgb(251,250,247)
+   label   20 / 400 / -0.4 / rgba(251,250,247,.6)
+   icons   ~72px                                                                   */
 export function Stats() {
   const { eyebrow, items } = site.stats;
   return (
-    <section className="relative overflow-hidden bg-night py-12 text-cream">
-      <div className="pointer-events-none absolute -bottom-40 left-1/2 h-80 w-[60rem] -translate-x-1/2 rounded-full bg-sun/25 blur-3xl" />
-      <p className="relative text-center text-lg font-semibold uppercase tracking-wide text-sun-100/80">{eyebrow}</p>
-      <div className="relative mx-auto mt-10 grid max-w-7xl grid-cols-2 gap-y-10 px-6 lg:grid-cols-4">
-        {items.map((s, i) => (
-          <Reveal key={s.label} delay={i * 0.1} className="flex justify-center border-white/10 lg:[&:not(:first-child)]:border-l">
-            <div>
-              <StatIcon name={s.icon} />
-              <div className="mt-3 font-[family-name:var(--font-display)] text-3xl font-semibold tracking-tight">
-                <CountUp value={s.value} decimals={"decimals" in s ? s.decimals : 0} suffix={s.suffix} />
-              </div>
-              <div className="text-lg text-cream/60 md:text-xl">{s.label}</div>
-            </div>
-          </Reveal>
+    <section className="relative overflow-clip bg-ink px-6 pb-15 pt-5 text-cream md:px-11">
+      {/* glow rising from the foot of the band, in CGE green */}
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-[120px] bg-[radial-gradient(46%_100%_at_50%_100%,rgba(0,168,16,0.5)_0%,rgba(0,134,13,0.26)_42%,rgba(0,168,16,0.07)_70%,transparent_88%)]" />
+
+      {/* topographic contour wash */}
+      <svg aria-hidden viewBox="0 0 1440 240" preserveAspectRatio="none"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[200px] w-full">
+        <defs>
+          <linearGradient id="wave" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stopColor="#5ce06d" stopOpacity="0" />
+            <stop offset=".5" stopColor="#5ce06d" stopOpacity=".5" />
+            <stop offset="1" stopColor="#5ce06d" stopOpacity="0" />
+          </linearGradient>
+        </defs>
+        {Array.from({ length: 14 }, (_, n) => n * 13).map((o) => (
+          <path key={o} d={`M0 ${120 + o} C 300 ${56 + o * 0.92} 560 ${184 + o * 1.05} 860 ${112 + o * 0.96} S 1240 ${64 + o * 0.9} 1440 ${128 + o}`}
+            fill="none" stroke="url(#wave)" strokeWidth="1" />
         ))}
+      </svg>
+
+      <div className="relative mx-auto flex max-w-[1366px] flex-col items-center gap-[50px]">
+        <p className="text-center text-lg font-semibold uppercase text-cge-300">{eyebrow}</p>
+
+        <div className="grid w-full grid-cols-2 gap-y-10 lg:grid-cols-4">
+          {items.map((s, i) => (
+            <Reveal key={s.label} delay={i * 0.1} className="flex justify-center border-white/10 lg:[&:not(:first-child)]:border-l">
+              <div className="px-4 text-center lg:text-left">
+                <StatIcon name={s.icon} />
+                <div className="mt-3 font-[family-name:var(--font-display)] text-[30px] font-semibold -tracking-[0.02em]">
+                  <CountUp value={s.value} decimals={"decimals" in s ? s.decimals : 0} suffix={s.suffix} />
+                </div>
+                <div className="text-xl -tracking-[0.02em] text-cream/60">{s.label}</div>
+              </div>
+            </Reveal>
+          ))}
+        </div>
       </div>
     </section>
   );

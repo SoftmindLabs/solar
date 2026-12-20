@@ -1,21 +1,58 @@
 @import "tailwindcss";
 
-/* Design tokens — CGE Solar brand colours (see public/CGE_color_codes.png).
-   Names kept from the first build: "sun" = Solar Green (primary), "night"/"ink" = Deep Charcoal,
-   "sand" = Warm White, "gold" = Solar Gold, "leaf" = dark brand green for the savings panel. */
 @theme {
-  --color-cream: #f8f7f2;
-  --color-sand: #f2f0e7;
-  --color-ink: #252b27;
-  --color-night: #252b27;
-  --color-sun-50: #edf8ee;
-  --color-sun-100: #d6f0da;
-  --color-sun: #16a82c;
-  --color-sun-600: #12872a;
-  --color-gold: #ddae43;
-  --color-leaf: #0e6b1f;
-  --color-leaf-50: #eef7ef;
-  --color-leaf-100: #d8eedb;
+  /* ------------------------------------------------------------------
+     Palette lifted from the reference build, via each page tokens.json file.
+     Every value below is a colour the real site actually renders.
+     ------------------------------------------------------------------ */
+
+  /* primary — rgb(48, 56, 252), used on every button, stat and active pill */
+  --color-brand: #3038fc;
+  --color-brand-600: #181eb8; /* rgb(24, 30, 184) — hover */
+  --color-brand-800: #3730a3; /* rgb(55, 48, 163) */
+  --color-brand-50: #eef0ff;  /* rgb(238, 240, 255) */
+  --color-brand-100: #e0e7ff; /* rgb(224, 231, 255) */
+
+  /* neutrals */
+  --color-cream: #fbfaf7;     /* rgb(251, 250, 247) — page + text on dark */
+  --color-sand: #f6f4ee;      /* rgb(246, 244, 238) — country strip, muted fills */
+  --color-ink: #18181b;       /* rgb(24, 24, 27) — body text AND the hero backdrop */
+  --color-night: #0f0e25;     /* rgb(15, 14, 37) — deep navy panels */
+  --color-muted: #71717a;     /* rgb(113, 113, 122) — secondary text */
+  --color-hair: #e4e4e7;      /* rgb(228, 228, 231) — hairlines */
+  --color-periwinkle: #b8c7ff; /* rgb(184, 199, 255) — eyebrow over dark */
+
+  /* CGE's own green, sampled from the logo artwork (#00a810 dominates it) */
+  --color-cge: #00a810;
+  --color-cge-600: #00860d;
+  --color-cge-300: #7ae889;
+
+  /* accents */
+  --color-gold: #f3d690;      /* rgb(243, 214, 144) — handwritten savings accent */
+  --color-orange: #ea580c;    /* rgb(234, 88, 12) — service-centre markers */
+  --color-leaf: #0f5132;      /* rgb(15, 81, 50) — savings card */
+  --color-mint: #e9f2ec;      /* rgb(233, 242, 236) — savings section */
+  --color-mint-50: #ecfdf5;   /* rgb(236, 253, 245) */
+  --color-lilac: #f2f1f6;     /* rgb(242, 241, 246) — service section */
+  --color-ice: #e8edf3;       /* rgb(232, 237, 243) — coverage section */
+  --color-mist: #fbfaf9;      /* rgb(251, 250, 249) — testimonials */
+  --color-banner: #1d193c;    /* rgb(29, 25, 60)   — technology banner card */
+  --color-abyss: #080f1a;     /* rgb(8, 15, 26)    — dark impact tile */
+  --color-leaf-100: #d8eedb;  /* savings slider track */
+
+  /* radii the build actually uses */
+  --radius-nav: 30px;
+  --radius-pill: 999px;
+  --radius-card: 24px;
+  --radius-panel: 40px;
+  --radius-hero: 61px;
+  --radius-field: 10px;
+
+  /* shadows, verbatim */
+  --shadow-nav: 0 2px 8px rgba(0, 0, 0, 0.1);
+  --shadow-strip: 0 1px 0 0 rgba(24, 24, 27, 0.08);
+  --shadow-soft: 0 1px 2px 0 rgba(15, 14, 37, 0.05);
+  --shadow-marker: 0 2px 6px 0 rgba(0, 0, 0, 0.25);
 
   --font-display: "Clash Grotesk", "DM Sans", sans-serif;
   --font-sans: var(--font-dm-sans), -apple-system, sans-serif;
@@ -32,11 +69,34 @@ body {
   font-family: var(--font-sans);
 }
 
+/* Clash Grotesk 600 · line-height 60.48/56 · letter-spacing -1.12/56 — measured, not guessed. */
 .h-display {
   font-family: var(--font-display);
   font-weight: 600;
   letter-spacing: -0.02em;
   line-height: 1.08;
+}
+
+/* DM Sans 600 at -0.32/16 — the nav + button label spec. */
+.t-label {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+/* Every section in the reference is padded 90px vertically / 60px horizontally,
+   with its content capped at 1320px. These two classes carry that rhythm. */
+.section {
+  padding: 90px 24px;
+}
+@media (min-width: 768px) {
+  .section {
+    padding: 90px 60px;
+  }
+}
+.wrap {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 1320px;
 }
 
 .no-scrollbar {

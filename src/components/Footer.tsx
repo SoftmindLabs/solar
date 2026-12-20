@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { site } from "@/content/site";
 import { Logo } from "./Icons";
 
@@ -6,37 +7,85 @@ async function Year() {
   return new Date().getFullYear();
 }
 
+/**
+ * Home section 15 — footer.
+ * Reference: night band, padding 90/0/0, a 1310-wide row (logo left, four
+ * link columns right), a hairline, a copyright/region row, then a full-bleed
+ * 412px illustration.
+ */
 export function Footer() {
   return (
-    <footer className="relative overflow-hidden bg-night text-cream">
-      <div className="relative z-10 mx-auto max-w-7xl px-6 pt-16">
-        <div className="grid gap-10 md:grid-cols-[2fr_repeat(3,1fr)]">
-          <div>
+    <footer className="relative flex flex-col items-center overflow-hidden bg-night pt-[90px] text-cream">
+      <div className="flex w-full max-w-[1310px] flex-col gap-[22px] px-6 md:px-0">
+        <div className="flex flex-col justify-between gap-12 md:flex-row">
+          <div className="w-[280px] shrink-0">
             <Logo variant="light" />
-            <p className="mt-4 max-w-xs text-cream/60">{site.phone}<br />{site.email}</p>
+            <p className="mt-5 text-[16px] leading-6 tracking-[-0.32px] text-cream/60">
+              {site.phone}<br />{site.email}
+            </p>
           </div>
-          {site.footer.columns.map((c) => (
-            <div key={c.title}>
-              <h3 className="text-sm font-semibold uppercase tracking-wide text-cream/60">{c.title}</h3>
-              <ul className="mt-5 space-y-4 text-lg text-cream/85">
-                {c.links.map((l) => <li key={l}><a href="#" className="hover:text-white">{l}</a></li>)}
-              </ul>
+
+          <div className="flex flex-wrap gap-6 md:w-[822px] md:flex-nowrap">
+            {site.footer.columns.map((c) => (
+              <div key={c.title} className="flex w-[188px] flex-col gap-6">
+                <p className="text-[14px] leading-[15.4px] font-semibold uppercase text-cream/60">{c.title}</p>
+                <ul className="flex flex-col gap-3">
+                  {c.links.map((l) => (
+                    <li key={l.label}>
+                      <Link href={l.href} className="text-[18px] leading-[27.9px] tracking-[-0.36px] text-cream/70 transition hover:text-cream">
+                        {l.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+            <div className="flex w-[188px] flex-col gap-6">
+              <p className="text-[14px] leading-[15.4px] font-semibold uppercase text-cream/60">Social</p>
+              <div className="flex items-center gap-6">
+                {site.footer.social.map((s) => (
+                  <a key={s.label} href={s.href} aria-label={s.label} className="text-cream/80 transition hover:text-cream">
+                    <Social name={s.label} />
+                  </a>
+                ))}
+              </div>
             </div>
-          ))}
+          </div>
         </div>
-        <div className="mt-12 border-t border-white/10 py-8 text-cream/60">
-          © <Year /> {site.brand}. All rights reserved
+
+        <hr className="border-0 border-t border-white/10" />
+
+        <div className="flex flex-wrap items-center justify-between gap-4 pb-6 text-[16px] leading-6 tracking-[-0.32px] text-cream/60">
+          <span>© <Year /> {site.brand}. All rights reserved</span>
+          <span className="flex items-center gap-1.5">
+            <span className="text-cream/90">🇬🇭</span>
+            <span className="font-medium">{site.footer.region}</span>
+          </span>
         </div>
       </div>
 
-      {/* sunrise illustration, a nod to the reference's illustrated footer */}
-      <div aria-hidden className="relative h-72">
-        <div className="absolute inset-0 bg-gradient-to-b from-night via-[#4a4630] to-gold/70" />
-        <div className="absolute bottom-[-6rem] left-1/2 h-64 w-64 -translate-x-1/2 rounded-full bg-gradient-to-b from-[#f3dc9b] to-gold shadow-[0_0_120px_40px_rgba(221,174,67,0.5)]" />
-        <svg className="absolute bottom-0 w-full" viewBox="0 0 1440 120" preserveAspectRatio="none" fill="#1c211e">
-          <path d="M0 80 L240 60 L480 85 L720 55 L960 80 L1200 58 L1440 78 V120 H0Z" />
+      {/* Full-bleed sunrise illustration, matching the reference's 412px artwork band. */}
+      <div aria-hidden className="relative h-[280px] w-full md:h-[412px]">
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,#0f0e25_0%,#2a1f38_45%,#6b3a4a_78%,#b5695c_100%)]" />
+        <div className="absolute bottom-[22%] left-1/2 h-48 w-48 -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(255,226,199,0.95)_0%,rgba(244,180,140,0.55)_55%,transparent_72%)]" />
+        <svg className="absolute inset-x-0 bottom-0 w-full" viewBox="0 0 1440 220" preserveAspectRatio="none" fill="#140f1f">
+          <path d="M0 150 L120 120 L260 160 L420 110 L560 150 L700 108 L860 148 L1010 112 L1180 152 L1320 120 L1440 148 V220 H0Z" />
         </svg>
       </div>
     </footer>
+  );
+}
+
+const PATHS: Record<string, string> = {
+  LinkedIn: "M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm7 0h3.8v1.7h.05c.53-1 1.82-2.05 3.75-2.05 4 0 4.75 2.5 4.75 5.75V21h-4v-5.7c0-1.36-.03-3.1-1.9-3.1-1.9 0-2.2 1.48-2.2 3v5.8h-4V9Z",
+  Facebook: "M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.1 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.45 2.89h-2.33v6.99A10 10 0 0 0 22 12Z",
+  Instagram: "M12 2.2c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.8 3.8 0 0 1-1.38-.9 3.8 3.8 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23C2.21 15.58 2.2 15.2 2.2 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.21 8.8 2.2 12 2.2Zm0 3.8a6 6 0 1 0 0 12 6 6 0 0 0 0-12Zm0 9.9a3.9 3.9 0 1 1 0-7.8 3.9 3.9 0 0 1 0 7.8Zm6.24-10.1a1.4 1.4 0 1 1-2.8 0 1.4 1.4 0 0 1 2.8 0Z",
+};
+
+function Social({ name }: { name: string }) {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+      <path d={PATHS[name] ?? PATHS.LinkedIn} />
+    </svg>
   );
 }

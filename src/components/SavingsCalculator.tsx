@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { site } from "@/content/site";
 import { Reveal, Arrow } from "./ui";
+import { Coins, Wallet } from "./SavingsArt";
 
 const s = site.savings;
 const money = (n: number) => `${site.currency}${Math.round(n).toLocaleString("en-US")}`;
@@ -23,8 +24,8 @@ export function SavingsCalculator() {
   const pct = ((bill - s.min) / (s.max - s.min)) * 100;
 
   return (
-    <section id="savings" className="bg-leaf-50 py-24">
-      <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 lg:grid-cols-2">
+    <section id="savings" className="bg-mint-50 px-6 py-[90px] md:px-[60px]">
+      <div className="mx-auto grid max-w-[1320px] items-center gap-12 px-6 lg:grid-cols-2">
         <Reveal>
           <h2 className="h-display text-5xl md:text-[56px]">{s.title[0]}<br />{s.title[1]}</h2>
           <p className="mt-4 text-xl text-ink/60">{s.subtitle}</p>
@@ -44,15 +45,23 @@ export function SavingsCalculator() {
         </Reveal>
 
         <Reveal delay={0.15}>
-          <div className="relative overflow-hidden rounded-[30px] bg-leaf p-10 text-center text-cream">
+          <div className="relative overflow-hidden rounded-[24px] bg-leaf px-10 pb-9 pt-10 text-center text-cream">
             <div className="pointer-events-none absolute -left-20 top-1/2 h-72 w-72 -translate-y-1/2 rounded-full bg-lime-400/25 blur-3xl" />
             <div className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-gold/30 blur-2xl" />
+
+            {/* Coins off the top-left corner and a wallet past the right edge,
+                placed where the reference puts them (-28/+22 and 78%/34%). */}
+            <Coins className="absolute -left-7 top-[22px]" />
+            <Wallet className="absolute left-[70%] top-[30%] rotate-[-20deg]" />
             <div className="relative">
               <div className="font-[family-name:var(--font-display)] text-[56px] font-semibold leading-none">{money(monthly)}</div>
               <p className="mt-3 text-xl">saved every month with solar</p>
               <hr className="mx-auto my-6 border-white/15" />
               <p className="font-[family-name:var(--font-hand)] text-2xl font-bold text-gold">Over {s.years} years, that&apos;s</p>
               <p className="font-[family-name:var(--font-display)] text-3xl font-semibold text-gold">{money(lifetime)} saved!!</p>
+              {/* the hand-drawn gold swoosh the reference sets under this line */}
+              {/* eslint-disable-next-line @next/next/no-img-element -- small static decoration */}
+              <img src="/underline.png" alt="" aria-hidden className="pointer-events-none mx-auto mt-1 h-[23px] w-[240px] select-none" />
               {showBreakdown && (
                 <dl className="mx-auto mt-6 grid max-w-sm grid-cols-2 gap-2 rounded-2xl bg-white/10 p-4 text-left text-sm">
                   <dt className="text-cream/70">Suggested system</dt><dd className="text-right font-semibold">{systemKw.toFixed(1)} kW</dd>
@@ -61,10 +70,10 @@ export function SavingsCalculator() {
                 </dl>
               )}
               <div className="mt-8 grid gap-3 sm:grid-cols-2">
-                <button onClick={() => setShowBreakdown(!showBreakdown)} className="group rounded-full bg-white/15 px-6 py-4 text-lg font-semibold transition hover:bg-white/25">
+                <button onClick={() => setShowBreakdown(!showBreakdown)} className="group rounded-full bg-white/12 px-8 py-5 text-lg font-semibold transition hover:bg-white/20">
                   {showBreakdown ? "Hide breakdown" : "Full breakdown"} <Arrow />
                 </button>
-                <a href="#quote" className="group rounded-full bg-white px-6 py-4 text-lg font-semibold text-ink transition hover:bg-cream">
+                <a href="#quote" className="group rounded-full bg-white px-8 py-5 text-lg font-semibold text-ink transition hover:bg-cream">
                   Get free quote <Arrow />
                 </a>
               </div>

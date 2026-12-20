@@ -1,18 +1,26 @@
 import Image from "next/image";
 import { site } from "@/content/site";
 
+/* The reference uses glossy 3-D artwork for the stats icons.
+   A light-to-deep green gradient with a specular top-left stop and a soft blue
+   glow reproduces that read in CGE's green. */
 const grad = (id: string) => (
   <defs>
-    <linearGradient id={id} x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stopColor="#DDAE43" />
-      <stop offset="1" stopColor="#DDAE43" />
+    <linearGradient id={id} x1="0.1" y1="0" x2="0.85" y2="1">
+      <stop offset="0" stopColor="#EAFBEC" />
+      <stop offset="0.22" stopColor="#7AE889" />
+      <stop offset="0.58" stopColor="#00A810" />
+      <stop offset="1" stopColor="#065C10" />
     </linearGradient>
   </defs>
 );
 
 export function StatIcon({ name }: { name: string }) {
   const id = `g-${name}`;
-  const common = { width: 56, height: 56, viewBox: "0 0 24 24", fill: `url(#${id})`, "aria-hidden": true } as const;
+  const common = {
+    width: 72, height: 72, viewBox: "-2 -2 28 28", fill: `url(#${id})`, "aria-hidden": true,
+    style: { filter: "drop-shadow(0 2px 5px rgba(0,168,16,0.55))" },
+  } as const;
   switch (name) {
     case "sun":
       return (
