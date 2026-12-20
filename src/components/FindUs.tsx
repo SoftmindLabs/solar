@@ -1,10 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { home } from "@/content/home";
 import { CountUp, Reveal } from "./ui";
 
 const { title, filters, country, cityLabel, stats, growing, cities, places } = home.findUs;
+
+const mapsUrl = (q: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
 
 /** Home section 04 / Storage section 03 — coverage map with filters above and counters below.
  *  The map panel is a styled placeholder: drop in a real map (MapLibre, Google) when keys exist. */
@@ -22,7 +24,7 @@ export function FindUs({ heading = title }: { heading?: string | readonly string
       <div className="mx-auto flex max-w-[1320px] flex-col gap-10">
         {/* Header: heading left in a narrow box so it wraps, faint chevrons right */}
         <Reveal className="flex items-center justify-between gap-10">
-          <h2 className="h-display max-w-[501px] text-4xl md:text-[56px] md:leading-[60.48px] md:tracking-[-1.12px]">
+          <h2 className="h-display max-w-[501px] text-[28px] leading-[36px] md:text-[56px] md:leading-[60.48px] md:tracking-[-1.12px]">
             {lines.map((l) => <span key={l}>{l}</span>)}
           </h2>
           <Chevrons />
@@ -31,7 +33,7 @@ export function FindUs({ heading = title }: { heading?: string | readonly string
         <div className="flex flex-col items-end gap-6">
           <div className="flex w-full flex-col gap-5">
             {/* Filter row: region selects on the left, type chips on the right */}
-            <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
               <div className="flex items-center gap-3">
                 <span className="flex h-[56px] items-center gap-2 rounded-full bg-cream px-6 text-base font-semibold">
                   <span aria-hidden>🇬🇭</span> {country}
@@ -44,10 +46,10 @@ export function FindUs({ heading = title }: { heading?: string | readonly string
                 </select>
               </div>
 
-              <div className="flex flex-wrap items-center gap-3">
+              <div className="no-scrollbar -mx-6 flex items-center gap-3 overflow-x-auto px-6 md:mx-0 md:px-0">
                 {filters.map((f) => (
                   <button key={f} onClick={() => setFilter(f)} aria-pressed={f === filter}
-                    className={`flex h-[56px] items-center gap-2 rounded-full px-6 text-base font-semibold transition ${
+                    className={`flex h-[56px] shrink-0 items-center gap-2 rounded-full px-6 text-base font-semibold transition ${
                       f === filter ? "bg-night text-white" : "bg-cream text-ink hover:bg-white"
                     }`}>
                     <ChipIcon kind={f} />
@@ -57,9 +59,13 @@ export function FindUs({ heading = title }: { heading?: string | readonly string
               </div>
             </div>
 
-            <Reveal delay={0.1} className="relative h-[380px] overflow-hidden rounded-[24px] bg-white md:h-[458px]">
-              <MapPlaceholder places={shown} />
-            </Reveal>
+            {city ? (
+              <PlaceRail places={shown} />
+            ) : (
+              <Reveal delay={0.1} className="relative h-[380px] overflow-hidden rounded-[24px] bg-white md:h-[458px]">
+                <MapPlaceholder places={shown} />
+              </Reveal>
+            )}
           </div>
 
           {/* Counters sit bottom-right, under the map */}
@@ -103,7 +109,7 @@ function ChipIcon({ kind }: { kind: string }) {
 function Chevrons() {
   return (
     <svg aria-hidden viewBox="0 0 715 124" width="715" height="124" fill="none"
-      className="pointer-events-none hidden h-[124px] w-[715px] shrink-0 lg:block">
+      className="pointer-events-none hidden h-[124px] w-[715px] min-w-0 lg:block">
       {Array.from({ length: 13 }, (_, i) => 715 - i * 55).map((x, i) => (
         <path key={x} d={`M${x} 6 L${x + 46} 62 L${x} 118`} stroke="#18181b" strokeWidth="2"
           strokeLinecap="round" strokeLinejoin="round" opacity={0.1 - i * 0.007} />
@@ -153,5 +159,84 @@ function MapPlaceholder({ places: pins }: { places: readonly { name: string; kin
         {pins.length} locations shown
       </p>
     </>
+  );
+}
+
+/** Horizontal rail of location cards with arrow paging, as the reference shows
+ *  once a city is chosen: white card, coloured icon disc, name, area, directions pill. */
+function PlaceRail({ places: list }: { places: readonly { name: string; area: string; kind: string }[] }) {
+  const rail = useRef<HTMLUListElement>(null);
+  const page = (dir: 1 | -1) => rail.current?.scrollBy({ left: dir * 360, behavior: "smooth" });
+
+  if (list.length === 0) {
+    return (
+      <div className="flex h-[380px] items-center justify-center rounded-[24px] bg-white text-ink/60 md:h-[458px]">
+        No locations match that filter yet.
+      </div>
+    );
+  }
+
+  return (
+    <div className="flex flex-col items-center gap-6">
+      <ul ref={rail} className="no-scrollbar flex w-full snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth pb-1">
+        {list.map((p) => (
+          <li key={p.name}
+            className="flex h-[368px] w-[280px] shrink-0 snap-start flex-col rounded-[24px] bg-white p-10 md:w-[340px]">
+            <span aria-hidden
+              className={`flex h-[75px] w-[75px] items-center justify-center rounded-full ${p.kind === "Service hub" ? "bg-orange" : "bg-cge"}`}>
+              <PinGlyph hub={p.kind === "Service hub"} />
+            </span>
+            <p className="mt-8 font-[family-name:var(--font-display)] text-[26px] font-semibold leading-tight md:text-[30px]">
+              {p.name}
+            </p>
+            <p className="mt-3 text-lg text-ink/55 md:text-xl">{p.area}</p>
+            <a href={mapsUrl(`${p.name} ${p.area}`)} target="_blank" rel="noreferrer"
+              className="mt-auto flex h-[55px] w-fit items-center gap-3 rounded-full bg-sand px-7 text-lg font-semibold transition hover:bg-cream">
+              <DirectionsGlyph />
+              Get directions
+            </a>
+          </li>
+        ))}
+      </ul>
+      <div className="flex items-center gap-3">
+        <button onClick={() => page(-1)} aria-label="Previous locations"
+          className="flex h-[43px] w-[43px] items-center justify-center rounded-full bg-ink/20 text-white transition hover:bg-ink/30">
+          <Chevron dir="left" />
+        </button>
+        <button onClick={() => page(1)} aria-label="Next locations"
+          className="flex h-[43px] w-[43px] items-center justify-center rounded-full bg-night text-white transition hover:bg-ink">
+          <Chevron dir="right" />
+        </button>
+      </div>
+    </div>
+  );
+}
+
+function PinGlyph({ hub }: { hub: boolean }) {
+  return (
+    <svg viewBox="0 0 24 24" width="34" height="34" fill="none" aria-hidden>
+      {hub
+        ? <path d="M21 6.5a5.5 5.5 0 0 1-7.4 5.2l-6 6a2.1 2.1 0 1 1-3-3l6-6A5.5 5.5 0 0 1 16.4 2l-3 3 2.1 2.1 3-3c.3.4.5 1 .5 1.4Z" fill="#fff" />
+        : <path d="M12 2v3m0 14v3M2 12h3m14 0h3M4.9 4.9l2.1 2.1m10 10 2.1 2.1m0-14.2-2.1 2.1m-10 10-2.1 2.1M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10Z" stroke="#fff" strokeWidth="2" strokeLinecap="round" />}
+    </svg>
+  );
+}
+
+function DirectionsGlyph() {
+  return (
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden>
+      <path d="m12 2 10 10-10 10L2 12 12 2Z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
+      <path d="M9.5 14v-2.5a2 2 0 0 1 2-2H15" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="m13 7.5 2.5 2-2.5 2" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function Chevron({ dir }: { dir: "left" | "right" }) {
+  return (
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden
+      className={dir === "left" ? "rotate-180" : ""}>
+      <path d="m9 5 7 7-7 7" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
   );
 }

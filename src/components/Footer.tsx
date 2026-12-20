@@ -27,7 +27,7 @@ export function Footer() {
 
           <div className="flex flex-wrap gap-6 md:w-[822px] md:flex-nowrap">
             {site.footer.columns.map((c) => (
-              <div key={c.title} className="flex w-[188px] flex-col gap-6">
+              <div key={c.title} className="flex w-[calc(50%-12px)] flex-col gap-6 md:w-[188px]">
                 <p className="text-[14px] leading-[15.4px] font-semibold uppercase text-cream/60">{c.title}</p>
                 <ul className="flex flex-col gap-3">
                   {c.links.map((l) => (
@@ -40,7 +40,7 @@ export function Footer() {
                 </ul>
               </div>
             ))}
-            <div className="flex w-[188px] flex-col gap-6">
+            <div className="flex w-[calc(50%-12px)] flex-col gap-6 md:w-[188px]">
               <p className="text-[14px] leading-[15.4px] font-semibold uppercase text-cream/60">Social</p>
               <div className="flex items-center gap-6">
                 {site.footer.social.map((s) => (

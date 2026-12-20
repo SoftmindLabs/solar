@@ -1,33 +1,33 @@
 "use client";
 
-import Image from "next/image";
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { site } from "@/content/site";
 import { Reveal, Arrow } from "./ui";
 
 export function Financing() {
-  const { title, subtitle, plans, cta, background } = site.financing;
+  const { title, subtitle, plans, cta } = site.financing;
   const [active, setActive] = useState<string>(plans[0].id);
   const plan = plans.find((p) => p.id === active)!;
 
   return (
-    <section id="financing" className="relative overflow-hidden px-6 py-[90px] md:px-[60px]">
-      <Image src={background} alt="" fill sizes="100vw" className="object-cover object-bottom" />
-      <div className="absolute inset-0 bg-gradient-to-b from-[#f1f1f4] via-[#f1f1f4]/80 to-sky-400/40" />
+    <section id="financing" className="relative overflow-hidden bg-white px-6 py-[90px] md:px-[60px]">
+      {/* The reference blends down from the section above with a 29px bar and a 258px fade */}
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[29px] bg-[#f2f1f5]" />
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-[29px] h-[258px] bg-[linear-gradient(180deg,#f2f1f5_0%,rgba(241,240,245,0)_100%)]" />
 
       <div className="relative mx-auto grid max-w-[1320px] gap-12 px-6 lg:grid-cols-2">
         <Reveal>
-          <h2 className="h-display text-5xl md:text-[56px]">{title}</h2>
+          <h2 className="h-display text-[28px] leading-[36px] md:text-[56px]">{title}</h2>
           <p className="mt-5 max-w-sm text-xl leading-relaxed text-ink/60">{subtitle}</p>
         </Reveal>
 
         <Reveal delay={0.15}>
-          <div className="rounded-[24px] bg-white p-10 shadow-xl shadow-black/5">
-            <div role="tablist" className="flex flex-wrap gap-3">
+          <div className="rounded-[24px] bg-white p-6 shadow-xl shadow-black/5 md:p-10">
+            <div role="tablist" className="no-scrollbar -mx-6 flex gap-3 overflow-x-auto px-6 md:mx-0 md:flex-wrap md:overflow-visible md:px-0">
               {plans.map((p) => (
                 <button key={p.id} role="tab" aria-selected={p.id === active} onClick={() => setActive(p.id)}
-                  className={`rounded-full px-6 py-3 text-lg font-medium transition ${p.id === active ? "bg-brand text-white" : "bg-brand-50 text-brand-600 hover:bg-brand-100"}`}>
+                  className={`shrink-0 rounded-full px-6 py-3 text-lg font-medium transition ${p.id === active ? "bg-brand text-white" : "bg-brand-50 text-brand-600 hover:bg-brand-100"}`}>
                   {p.label}
                 </button>
               ))}

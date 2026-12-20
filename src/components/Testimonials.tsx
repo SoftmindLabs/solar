@@ -8,9 +8,10 @@ export function Testimonials() {
   const loop = [...items, ...items]; // duplicated for a seamless marquee
   return (
     <section id="reviews" className="overflow-hidden bg-[linear-gradient(180deg,#f2f1f6_0%,#fbfaf9_295px,#fbfaf9_100%)] py-[90px]">
+      <BandDefs />
       <Reveal className="flex items-center justify-center">
         <DiamondBand className="hidden h-[60px] min-w-0 flex-1 md:block" />
-        <h2 className="h-display shrink-0 px-6 text-center text-4xl md:text-[56px] md:leading-[60px]">{title}</h2>
+        <h2 className="h-display w-full px-6 text-left text-4xl md:w-auto md:shrink-0 md:text-center md:text-[56px] md:leading-[60px]">{title}</h2>
         <DiamondBand className="hidden h-[60px] min-w-0 flex-1 md:block" />
       </Reveal>
       <div className="mt-15 flex w-max animate-marquee gap-5">
@@ -28,21 +29,23 @@ export function Testimonials() {
   );
 }
 
-/* The faint lattice that flanks the heading in the reference: a 12×6 grid of
-   nested diamonds, cells stepped 37 × 32.5 at 0.64 scale so the rings interlock,
-   stroked with a pale lavender gradient (#e7e1eb → #f2f1f6). */
-const COLS = Array.from({ length: 12 }, (_, n) => -8.14 + n * 37);
-const ROWS = Array.from({ length: 6 }, (_, m) => -65 + m * 32.5);
+/* The faint lattice that flanks the heading in the reference: nested diamonds on a
+   12×6 grid stepped 37 × 32.5 at 0.64 scale, but only on every other cell — a
+   half-drop lattice of 6 motifs a row — stroked in pale lavender (#e7e1eb → #f2f1f6). */
+const CELLS = Array.from({ length: 6 }, (_, r) =>
+  Array.from({ length: 12 }, (_, c) => c).filter((c) => (c + r) % 2 === 0)
+    .map((c) => ({ x: -8.14 + c * 37, y: -65 + r * 32.5 })),
+).flat();
 const RINGS = [
   "M 50 4 L 96 50 L 50 96 L 4 50 Z",
   "M 50 18 L 82 50 L 50 82 L 18 50 Z",
   "M 50 31.72 L 68.28 50 L 50 68.28 L 31.72 50 Z",
 ];
 
-function DiamondBand({ className }: { className?: string }) {
+/** The cell and its gradient, declared once so both bands can reference them. */
+function BandDefs() {
   return (
-    <svg aria-hidden viewBox="0 0 397.11 60" preserveAspectRatio="xMidYMid slice"
-      className={`pointer-events-none select-none ${className ?? ""}`}>
+    <svg aria-hidden className="pointer-events-none absolute h-0 w-0">
       <defs>
         <linearGradient id="dband" gradientUnits="userSpaceOnUse" x1="100.86" y1="99.11" x2="-0.86" y2="0.89">
           <stop offset="0" stopColor="#e7e1eb" />
@@ -56,9 +59,17 @@ function DiamondBand({ className }: { className?: string }) {
           <path d="M 50 40 L 60 50 L 50 60 L 40 50 Z" fill="url(#dband)" />
         </g>
       </defs>
-      {ROWS.map((y) => COLS.map((x) => (
+    </svg>
+  );
+}
+
+function DiamondBand({ className }: { className?: string }) {
+  return (
+    <svg aria-hidden viewBox="0 0 397.11 60" preserveAspectRatio="xMidYMid slice"
+      className={`pointer-events-none select-none ${className ?? ""}`}>
+      {CELLS.map(({ x, y }) => (
         <use key={`${x}:${y}`} href="#dcell" transform={`translate(${x} ${y}) scale(0.64)`} />
-      )))}
+      ))}
     </svg>
   );
 }

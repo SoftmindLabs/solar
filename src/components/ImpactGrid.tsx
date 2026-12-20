@@ -16,38 +16,38 @@ export function ImpactGrid() {
     <section className="bg-brand-100 py-[90px]">
       <div className="mx-auto flex max-w-[1310px] flex-col gap-[59px] px-6 md:px-0">
         <Reveal>
-          <h2 className="h-display text-center text-4xl md:text-[56px] md:leading-[67px]">
+          <h2 className="h-display text-center text-[28px] leading-[36px] md:text-[56px] md:leading-[67px]">
             {title.map((l) => <span key={l} className="block">{l}</span>)}
           </h2>
         </Reveal>
 
-        <div className="grid gap-[30px] md:grid-cols-3">
+        <div className="no-scrollbar -mx-6 flex snap-x snap-mandatory gap-[30px] overflow-x-auto px-6 md:mx-0 md:grid md:grid-cols-3 md:overflow-visible md:px-0">
           {/* column 1 */}
-          <div className="flex flex-col gap-[26px] md:mt-20">
-            <PhotoTile src={photos[0]} h="h-[420px]" overlay={stats[0]} delay={0} />
+          <div className="flex w-[260px] shrink-0 snap-start flex-col gap-[26px] md:w-auto md:mt-20">
+            <PhotoTile src={photos[0]} h="h-[300px] md:h-[420px]" overlay={stats[0]} delay={0} />
             <StatTile stat={stats[1]} delay={0.05} />
-            <PhotoTile src={photos[1]} h="h-[500px]" delay={0.1} />
+            <PhotoTile src={photos[1]} h="h-[340px] md:h-[500px]" delay={0.1} />
             <AwardTile text={awards[0].text} delay={0.15} />
           </div>
 
           {/* column 2 — sits highest; the outer columns drop to stagger it */}
-          <div className="flex flex-col gap-[26px]">
+          <div className="flex w-[260px] shrink-0 snap-start flex-col gap-[26px] md:w-auto">
             <AwardTile text={awards[1].text} delay={0.08} />
-            <PhotoTile src={photos[2]} h="h-[480px]" delay={0.12} />
+            <PhotoTile src={photos[2]} h="h-[330px] md:h-[480px]" delay={0.12} />
             <StatTile stat={stats[2]} delay={0.16} />
-            <PhotoTile src={photos[3]} h="h-[420px]" delay={0.2} />
+            <PhotoTile src={photos[3]} h="h-[300px] md:h-[420px]" delay={0.2} />
           </div>
 
           {/* column 3 */}
-          <div className="flex flex-col gap-[26px] md:mt-20">
-            <PhotoTile src={photos[4]} h="h-[430px]" delay={0.1} />
+          <div className="flex w-[260px] shrink-0 snap-start flex-col gap-[26px] md:w-auto md:mt-20">
+            <PhotoTile src={photos[4]} h="h-[300px] md:h-[430px]" delay={0.1} />
             <AwardTile text={awards[2].text} delay={0.14} />
-            <PhotoTile src={photos[5]} h="h-[500px]" delay={0.18} />
+            <PhotoTile src={photos[5]} h="h-[340px] md:h-[500px]" delay={0.18} />
             <StatTile stat={stats[3]} delay={0.22} />
           </div>
         </div>
 
-        <Reveal delay={0.2} className="flex flex-wrap items-center justify-between gap-6 border-t border-ink/10 pt-8">
+        <Reveal delay={0.2} className="flex flex-col items-center gap-4 border-t border-ink/10 pt-8 text-center md:flex-row md:flex-wrap md:justify-between md:gap-6 md:text-left">
           <p className="max-w-3xl text-[16px] font-semibold md:text-[18px]">{closing}</p>
           <ArrowLink href={cta.href} tone="plain">{cta.label}</ArrowLink>
         </Reveal>
@@ -61,7 +61,7 @@ type Stat = { value: string; label: string; emoji: string };
 function PhotoTile({ src, h, overlay, delay }: { src: string; h: string; overlay?: Stat; delay: number }) {
   return (
     <Reveal delay={delay} className={`relative ${h} overflow-hidden rounded-[40px]`}>
-      <Image src={src} alt="" fill sizes="(min-width:768px) 420px, 100vw" className="object-cover" />
+      <Image src={src} alt="" fill sizes="(min-width:768px) 420px, 260px" className="object-cover" />
       {overlay && (
         <>
           <div className="absolute inset-x-0 top-0 h-2/5 bg-gradient-to-b from-black/45 to-transparent" />
@@ -77,7 +77,7 @@ function PhotoTile({ src, h, overlay, delay }: { src: string; h: string; overlay
 
 function StatTile({ stat, delay }: { stat: Stat; delay: number }) {
   return (
-    <Reveal delay={delay} className="flex min-h-[220px] flex-col items-center justify-center gap-3 rounded-[40px] bg-cream p-10 text-center">
+    <Reveal delay={delay} className="flex min-h-[170px] flex-col items-center justify-center gap-3 rounded-[40px] bg-cream p-7 text-center md:min-h-[220px] md:p-10">
       <span className="text-[40px] leading-none" aria-hidden>{stat.emoji}</span>
       <p className="text-[20px] leading-[30px] font-semibold">
         {stat.value}
@@ -89,7 +89,7 @@ function StatTile({ stat, delay }: { stat: Stat; delay: number }) {
 
 function AwardTile({ text, delay }: { text: string; delay: number }) {
   return (
-    <Reveal delay={delay} className="flex min-h-[220px] items-center justify-center gap-3 rounded-[40px] bg-cream p-8 text-center">
+    <Reveal delay={delay} className="flex min-h-[170px] items-center justify-center gap-2 rounded-[40px] bg-cream p-5 text-center md:min-h-[220px] md:gap-3 md:p-8">
       <Laurel />
       <p className="max-w-[200px] text-[18px] leading-[26px] font-medium">{text}</p>
       <Laurel flip />

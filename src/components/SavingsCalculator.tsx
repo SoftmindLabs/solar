@@ -51,8 +51,8 @@ export function SavingsCalculator() {
 
             {/* Coins off the top-left corner and a wallet past the right edge,
                 placed where the reference puts them (-28/+22 and 78%/34%). */}
-            <Coins className="absolute -left-7 top-[22px]" />
-            <Wallet className="absolute left-[70%] top-[30%] rotate-[-20deg]" />
+            <Coins className="absolute -left-7 top-[22px] hidden md:block" />
+            <Wallet className="absolute left-[70%] top-[30%] hidden rotate-[-20deg] md:block" />
             <div className="relative">
               <div className="font-[family-name:var(--font-display)] text-[56px] font-semibold leading-none">{money(monthly)}</div>
               <p className="mt-3 text-xl">saved every month with solar</p>

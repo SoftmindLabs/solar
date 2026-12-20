@@ -29,22 +29,22 @@ export function Service() {
   return (
     <section id="service" className="scroll-mt-24 bg-lilac pb-[90px]">
       {/* Full-bleed service-bay photo, fading into the band — as in the reference. */}
-      <div className="relative h-[360px] w-full md:h-[690px]">
+      <div className="relative h-[260px] w-full md:h-[690px]">
         <Image src={img(photo.installerCrew, 2000)} alt="" fill sizes="100vw" className="object-cover" />
         <div className="absolute inset-x-0 bottom-0 h-3/5 bg-[linear-gradient(180deg,rgba(242,241,246,0)_0%,rgba(242,241,246,0.85)_55%,#f2f1f6_85%)]" />
       </div>
 
       <div className="relative mx-auto -mt-16 max-w-[1320px] px-6 md:px-[60px]">
         <Reveal>
-          <h2 className="h-display text-4xl md:text-[56px]">
+          <h2 className="h-display text-[28px] leading-[36px] md:text-[56px]">
             {title.map((l) => <span key={l} className="block">{l}</span>)}
           </h2>
         </Reveal>
 
-        <div className="mt-15 grid gap-10 md:grid-cols-3 md:gap-0">
+        <div className="no-scrollbar -mx-6 mt-15 flex snap-x snap-mandatory gap-8 overflow-x-auto px-6 md:mx-0 md:grid md:grid-cols-3 md:gap-0 md:overflow-visible md:px-0">
           {promises.map((p, i) => (
             <Reveal key={p.title} delay={i * 0.08}
-              className={`border-ink/10 md:px-10 ${i > 0 ? "md:border-l" : "md:pl-0"} ${i === promises.length - 1 ? "md:pr-0" : ""}`}>
+              className={`w-[260px] shrink-0 snap-start border-ink/10 md:w-auto md:px-10 ${i > 0 ? "md:border-l" : "md:pl-0"} ${i === promises.length - 1 ? "md:pr-0" : ""}`}>
               <h3 className="text-2xl font-semibold leading-tight tracking-tight md:text-[30px]">{p.title}</h3>
               <p className="mt-4 text-lg text-ink/55 md:text-xl">{p.text}</p>
             </Reveal>
@@ -61,7 +61,7 @@ export function Service() {
         className="no-scrollbar mt-8 flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-px-6 px-6 md:scroll-px-[60px] md:px-[60px]">
         {places.map((p, i) => (
           <Reveal key={p.name} delay={Math.min(i * 0.04, 0.3)} className="snap-start">
-            <article className="flex h-[387px] w-[360px] flex-col rounded-[16px] bg-white p-10 shadow-[0_1px_2px_0_rgba(15,14,37,0.05)]">
+            <article className="flex h-[387px] w-[300px] flex-col rounded-[16px] bg-white p-7 md:w-[360px] md:p-10 shadow-[0_1px_2px_0_rgba(15,14,37,0.05)]">
               <Wrench />
               <h3 className="mt-8 text-2xl font-semibold leading-tight tracking-tight md:text-[30px]">{p.name}</h3>
               <p className="mt-3 text-lg text-ink/55">{p.area}</p>

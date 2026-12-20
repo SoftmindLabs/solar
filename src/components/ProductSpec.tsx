@@ -20,29 +20,32 @@ export function ProductSpec() {
       <CornerWedge side="right" />
 
       <Reveal className="w-full max-w-[1246px] text-center">
-        <h2 className="h-display text-4xl md:text-[56px] md:leading-[67px]">{title}</h2>
+        <h2 className="h-display text-[28px] leading-[36px] md:text-[56px] md:leading-[67px]">{title}</h2>
       </Reveal>
 
       <Reveal delay={0.1} className="flex w-full max-w-[1320px] flex-col items-end gap-6">
-        <div className="relative w-full overflow-clip rounded-[24px] p-8 md:h-[537px] md:p-[60px]">
-          <Image src={image} alt="" fill sizes="(min-width:1024px) 1320px, 100vw" className="object-cover" />
-          <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(236,234,228,0.97)_0%,rgba(236,234,228,0.9)_32%,rgba(236,234,228,0.45)_55%,rgba(236,234,228,0)_72%)]" />
+        <div className="relative w-full overflow-clip rounded-[24px] bg-[#eceae4] md:h-[537px]">
+          {/* A photo band above the copy on phones; full-bleed behind it from md up. */}
+          <div className="relative h-[220px] w-full md:absolute md:inset-0 md:h-full">
+            <Image src={image} alt="" fill sizes="(min-width:768px) 1320px, 100vw" className="object-cover" />
+            <div className="absolute inset-0 hidden bg-[linear-gradient(90deg,rgba(236,234,228,0.97)_0%,rgba(236,234,228,0.9)_32%,rgba(236,234,228,0.45)_55%,rgba(236,234,228,0)_72%)] md:block" />
+          </div>
 
-          <div className="relative flex h-full max-w-[600px] flex-col justify-center gap-10">
+          <div className="relative flex flex-col justify-center gap-8 p-7 md:h-full md:max-w-[600px] md:gap-10 md:p-[60px]">
             <div className="flex flex-col gap-5">
-              <p className="font-[family-name:var(--font-display)] text-[44px] leading-[0.95] font-semibold tracking-tight italic md:text-[56px]">
+              <p className="font-[family-name:var(--font-display)] text-[36px] leading-[0.95] font-semibold tracking-tight italic md:text-[56px]">
                 {wordmark}
               </p>
-              <p className="text-[20px] leading-[30px] text-[#52525b]">{subtitle}</p>
+              <p className="text-[17px] leading-[26px] text-[#52525b] md:text-[20px] md:leading-[30px]">{subtitle}</p>
             </div>
 
-            <dl className="grid grid-cols-2 gap-x-15 gap-y-[30px]">
+            <dl className="grid grid-cols-2 gap-x-6 gap-y-6 md:gap-x-15 md:gap-y-[30px]">
               {specs.map((s) => (
                 <div key={s.label} className="flex flex-col gap-0.5">
-                  <dt className="font-[family-name:var(--font-display)] text-[30px] leading-9 font-semibold tracking-[-0.6px]">
+                  <dt className="font-[family-name:var(--font-display)] text-[24px] leading-8 font-semibold tracking-[-0.6px] md:text-[30px] md:leading-9">
                     {s.value} <span className="text-[24px]">{s.unit}</span>
                   </dt>
-                  <dd className="text-[20px] leading-[30px] text-ink/60">{s.label}</dd>
+                  <dd className="text-[16px] leading-[24px] text-ink/60 md:text-[20px] md:leading-[30px]">{s.label}</dd>
                 </div>
               ))}
             </dl>

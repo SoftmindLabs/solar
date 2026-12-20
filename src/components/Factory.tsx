@@ -20,11 +20,11 @@ export function Factory() {
   return (
     <section className="flex flex-col items-center gap-14 bg-[linear-gradient(180deg,#e0e7ff_0%,#fbfaf7_100%)] py-[90px] md:gap-[90px]">
       <Reveal className="flex w-full max-w-[1310px] items-center justify-between px-6 md:px-0">
-        <Kente className="hidden md:block" />
+        <Kente className="hidden lg:block" />
         <h2 className="h-display max-w-[612px] text-center text-4xl md:text-[56px] md:leading-[60.48px]">
           {title.map((l) => <span key={l} className="block">{l}</span>)}
         </h2>
-        <Kente className="hidden scale-x-[-1] md:block" />
+        <Kente className="hidden scale-x-[-1] lg:block" />
       </Reveal>
 
       <Reveal delay={0.1}>

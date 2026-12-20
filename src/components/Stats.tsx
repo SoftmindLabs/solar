@@ -34,15 +34,19 @@ export function Stats() {
       <div className="relative mx-auto flex max-w-[1366px] flex-col items-center gap-[50px]">
         <p className="text-center text-lg font-semibold uppercase text-cge-300">{eyebrow}</p>
 
-        <div className="grid w-full grid-cols-2 gap-y-10 lg:grid-cols-4">
+        <div className="grid w-full grid-cols-1 lg:grid-cols-4 lg:gap-y-10">
           {items.map((s, i) => (
-            <Reveal key={s.label} delay={i * 0.1} className="flex justify-center border-white/10 lg:[&:not(:first-child)]:border-l">
-              <div className="px-4 text-center lg:text-left">
-                <StatIcon name={s.icon} />
-                <div className="mt-3 font-[family-name:var(--font-display)] text-[30px] font-semibold -tracking-[0.02em]">
-                  <CountUp value={s.value} decimals={"decimals" in s ? s.decimals : 0} suffix={s.suffix} />
+            <Reveal key={s.label} delay={i * 0.1}
+              className="border-white/10 max-lg:border-b max-lg:py-5 lg:flex lg:justify-center lg:[&:not(:first-child)]:border-l">
+              {/* phones: value and label left, icon right. lg: icon above, left aligned. */}
+              <div className="flex items-center justify-between gap-4 lg:flex-col lg:items-start lg:px-4">
+                <div className="order-1 lg:order-2">
+                  <div className="font-[family-name:var(--font-display)] text-[30px] font-semibold -tracking-[0.02em]">
+                    <CountUp value={s.value} decimals={"decimals" in s ? s.decimals : 0} suffix={s.suffix} />
+                  </div>
+                  <div className="text-xl -tracking-[0.02em] text-cream/60">{s.label}</div>
                 </div>
-                <div className="text-xl -tracking-[0.02em] text-cream/60">{s.label}</div>
+                <div className="order-2 shrink-0 lg:order-1 lg:mb-3"><StatIcon name={s.icon} /></div>
               </div>
             </Reveal>
           ))}
