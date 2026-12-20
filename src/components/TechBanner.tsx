@@ -14,7 +14,7 @@ export function TechBanner() {
         <div className="absolute inset-0 bg-linear-to-r from-banner via-banner/90 to-banner/40" />
         <div className="relative">
           <Reveal>
-            <h2 className="h-display max-w-xl text-4xl md:text-5xl">{title}</h2>
+            <h2 className="h-display max-w-xl text-[28px] leading-[36px] md:text-5xl">{title}</h2>
             <p className="mt-5 max-w-xl text-lg text-cream/70 md:text-xl">{subtitle}</p>
           </Reveal>
           <Reveal delay={0.15} className="mt-8 flex flex-wrap gap-3">

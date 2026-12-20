@@ -53,7 +53,7 @@ export const site = {
   savings: {
     title: ["Shine more,", "save more!"],
     subtitle: "See what solar could save you on your electricity bill.",
-    question: "What's your average monthly electric bill?",
+    question: "Your average monthly bill",
     min: 100,
     max: 3000,
     step: 50,

@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useRef } from "react";
 import { home } from "@/content/home";
-import { Reveal } from "./ui";
+import { Reveal, RailProgress } from "./ui";
 
 /**
  * Home section 12 — "Built for Ghanaian roofs".
@@ -18,10 +18,10 @@ export function Factory() {
   const scroll = (dir: number) => track.current?.scrollBy({ left: dir * 424, behavior: "smooth" });
 
   return (
-    <section className="flex flex-col items-center gap-14 bg-[linear-gradient(180deg,#e0e7ff_0%,#fbfaf7_100%)] py-[90px] md:gap-[90px]">
+    <section className="flex flex-col items-center gap-14 bg-[linear-gradient(180deg,#e0e7ff_0%,#fbfaf7_100%)] py-[60px] md:py-[90px] md:gap-[90px]">
       <Reveal className="flex w-full max-w-[1310px] items-center justify-between px-6 md:px-0">
         <Kente className="hidden lg:block" />
-        <h2 className="h-display max-w-[612px] text-center text-4xl md:text-[56px] md:leading-[60.48px]">
+        <h2 className="h-display max-w-[612px] text-center text-[28px] leading-[36px] md:text-[56px] md:leading-[60.48px]">
           {title.map((l) => <span key={l} className="block">{l}</span>)}
         </h2>
         <Kente className="hidden scale-x-[-1] lg:block" />
@@ -47,8 +47,9 @@ export function Factory() {
             </Reveal>
           ))}
         </div>
+        <RailProgress />
 
-        <div className="flex w-fit items-center gap-4 rounded-[50px] bg-white p-2">
+        <div className="hidden w-fit items-center gap-4 rounded-[50px] bg-white p-2 md:flex">
           {[-1, 1].map((d) => (
             <button key={d} onClick={() => scroll(d)} aria-label={d < 0 ? "Previous" : "Next"}
               className="grid h-[50px] w-[50px] place-items-center rounded-[25px] bg-night text-white transition hover:bg-brand">

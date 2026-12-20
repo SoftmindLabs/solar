@@ -25,14 +25,14 @@ export function AboutHero() {
 
 export function Story() {
   return (
-    <section className="bg-cream px-6 py-[90px] md:px-[60px]">
+    <section className="bg-cream px-6 py-[60px] md:py-[90px] md:px-[60px]">
       <div className="mx-auto grid max-w-[1320px] items-center gap-12 px-6 md:grid-cols-2 md:gap-16">
         <Reveal className="relative aspect-4/3 overflow-hidden rounded-3xl md:order-2">
           <Image src={story.image} alt="" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
         </Reveal>
         <Reveal delay={0.1}>
           <p className="text-lg font-semibold uppercase tracking-wide text-brand">{story.eyebrow}</p>
-          <h2 className="h-display mt-3 text-4xl md:text-5xl">{story.title}</h2>
+          <h2 className="h-display mt-3 text-[28px] leading-[36px] md:text-5xl">{story.title}</h2>
           <div className="mt-6 space-y-4 text-lg text-ink/70">
             {story.paragraphs.map((p) => <p key={p}>{p}</p>)}
           </div>
@@ -44,9 +44,9 @@ export function Story() {
 
 export function Values() {
   return (
-    <section className="bg-sand px-6 py-[90px] md:px-[60px]">
+    <section className="bg-sand px-6 py-[60px] md:py-[90px] md:px-[60px]">
       <div className="mx-auto max-w-[1320px]">
-        <Reveal><h2 className="h-display text-center text-4xl md:text-5xl">{values.title}</h2></Reveal>
+        <Reveal><h2 className="h-display text-center text-[28px] leading-[36px] md:text-5xl">{values.title}</h2></Reveal>
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {values.items.map((v, i) => (
             <Reveal key={v.title} delay={i * 0.1} className="h-full">
@@ -68,10 +68,10 @@ const initials = (name: string) => name.split(" ").map((w) => w[0]).join("");
 /** Placeholder avatars (initials) until real team photos are added. */
 export function Team() {
   return (
-    <section id="team" className="scroll-mt-24 bg-cream px-6 py-[90px] md:px-[60px]">
+    <section id="team" className="scroll-mt-24 bg-cream px-6 py-[60px] md:py-[90px] md:px-[60px]">
       <div className="mx-auto max-w-[1320px]">
         <Reveal className="text-center">
-          <h2 className="h-display text-4xl md:text-5xl">{team.title}</h2>
+          <h2 className="h-display text-[28px] leading-[36px] md:text-5xl">{team.title}</h2>
           <p className="mt-4 text-xl text-ink/60">{team.subtitle}</p>
         </Reveal>
         <div className="mt-12 grid grid-cols-2 gap-6 lg:grid-cols-4">
@@ -92,10 +92,10 @@ export function Team() {
 
 export function Projects() {
   return (
-    <section id="projects" className="scroll-mt-24 bg-sand px-6 py-[90px] md:px-[60px]">
+    <section id="projects" className="scroll-mt-24 bg-sand px-6 py-[60px] md:py-[90px] md:px-[60px]">
       <div className="mx-auto max-w-[1320px]">
         <Reveal className="text-center">
-          <h2 className="h-display text-4xl md:text-5xl">{projects.title}</h2>
+          <h2 className="h-display text-[28px] leading-[36px] md:text-5xl">{projects.title}</h2>
           <p className="mt-4 text-xl text-ink/60">{projects.subtitle}</p>
         </Reveal>
         <div className="mt-12 grid gap-6 md:grid-cols-3">

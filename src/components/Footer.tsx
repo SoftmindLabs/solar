@@ -15,7 +15,7 @@ async function Year() {
  */
 export function Footer() {
   return (
-    <footer className="relative flex flex-col items-center overflow-hidden bg-night pt-[90px] text-cream">
+    <footer className="relative flex flex-col items-center overflow-hidden bg-night pt-[60px] md:pt-[90px] text-cream">
       <div className="flex w-full max-w-[1310px] flex-col gap-[22px] px-6 md:px-0">
         <div className="flex flex-col justify-between gap-12 md:flex-row">
           <div className="w-[280px] shrink-0">

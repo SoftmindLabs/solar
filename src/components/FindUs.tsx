@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import { home } from "@/content/home";
-import { CountUp, Reveal } from "./ui";
+import { CountUp, Reveal, RailProgress } from "./ui";
 
 const { title, filters, country, cityLabel, stats, growing, cities, places } = home.findUs;
 
@@ -20,7 +20,7 @@ export function FindUs({ heading = title }: { heading?: string | readonly string
   );
 
   return (
-    <section id="coverage" className="scroll-mt-24 bg-[linear-gradient(180deg,#ecfdf5_0%,#e8edf3_22%,#e8edf3_70%,#eef2f7_100%)] px-6 py-[90px] md:px-[60px]">
+    <section id="coverage" className="scroll-mt-24 bg-[linear-gradient(180deg,#ecfdf5_0%,#e8edf3_22%,#e8edf3_70%,#eef2f7_100%)] px-6 py-[60px] md:py-[90px] md:px-[60px]">
       <div className="mx-auto flex max-w-[1320px] flex-col gap-10">
         {/* Header: heading left in a narrow box so it wraps, faint chevrons right */}
         <Reveal className="flex items-center justify-between gap-10">
@@ -34,16 +34,21 @@ export function FindUs({ heading = title }: { heading?: string | readonly string
           <div className="flex w-full flex-col gap-5">
             {/* Filter row: region selects on the left, type chips on the right */}
             <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+              {/* The two pickers split the row on phones, as in the reference */}
               <div className="flex items-center gap-3">
-                <span className="flex h-[56px] items-center gap-2 rounded-full bg-cream px-6 text-base font-semibold">
-                  <span aria-hidden>🇬🇭</span> {country}
+                <span className="flex h-[56px] flex-1 items-center justify-between gap-2 rounded-full bg-cream px-5 text-[15px] font-semibold md:flex-none md:justify-start md:px-6 md:text-base">
+                  <span className="flex items-center gap-2"><span aria-hidden>🇬🇭</span> {country}</span>
+                  <SelectChevron />
                 </span>
                 <label className="sr-only" htmlFor="city">{cityLabel}</label>
-                <select id="city" value={city} onChange={(e) => setCity(e.target.value)}
-                  className="h-[56px] appearance-none rounded-full bg-cream px-6 text-base font-semibold outline-none ring-cge focus:ring-2">
-                  <option value="">{cityLabel}</option>
-                  {cities.map((c) => <option key={c} value={c}>{c}</option>)}
-                </select>
+                <div className="relative flex-1 md:flex-none">
+                  <select id="city" value={city} onChange={(e) => setCity(e.target.value)}
+                    className="h-[56px] w-full appearance-none rounded-full bg-cream pl-5 pr-10 text-[15px] font-semibold outline-none ring-cge focus:ring-2 md:pl-6 md:text-base">
+                    <option value="">{cityLabel}</option>
+                    {cities.map((c) => <option key={c} value={c}>{c}</option>)}
+                  </select>
+                  <span className="pointer-events-none absolute right-5 top-1/2 -translate-y-1/2"><SelectChevron /></span>
+                </div>
               </div>
 
               <div className="no-scrollbar -mx-6 flex items-center gap-3 overflow-x-auto px-6 md:mx-0 md:px-0">
@@ -69,19 +74,23 @@ export function FindUs({ heading = title }: { heading?: string | readonly string
           </div>
 
           {/* Counters sit bottom-right, under the map */}
-          <Reveal delay={0.2} className="flex flex-wrap items-center justify-end gap-10">
-            {stats.map((s) => (
-              <div key={s.label} className="flex flex-col gap-2">
-                <p className="font-[family-name:var(--font-display)] text-4xl font-semibold leading-none tracking-tight md:text-[44px]">
-                  <CountUp value={s.value} />
-                </p>
-                <p className="text-lg leading-[30px] text-ink/55 md:text-xl">{s.label}</p>
+          <Reveal delay={0.2} className="w-full md:w-auto">
+            <div className="flex items-stretch justify-center gap-6 md:justify-end md:gap-10">
+              {stats.map((s, i) => (
+                <div key={s.label}
+                  className={`flex flex-1 flex-col items-center gap-2 text-center md:flex-none md:items-start md:text-left ${i === 0 ? "border-ink/10 max-md:border-r max-md:pr-6" : ""}`}>
+                  <p className="font-[family-name:var(--font-display)] text-4xl font-semibold leading-none tracking-tight md:text-[44px]">
+                    <CountUp value={s.value} />
+                  </p>
+                  <p className="text-lg leading-[30px] text-ink/55 md:text-xl">{s.label}</p>
+                </div>
+              ))}
+              <div className="hidden flex-col gap-2 md:flex">
+                <p className="h-[44px]" aria-hidden />
+                <p className="text-lg leading-6 text-ink/40 md:text-xl">{growing}</p>
               </div>
-            ))}
-            <div className="flex flex-col gap-2">
-              <p className="h-[44px]" aria-hidden />
-              <p className="text-lg leading-6 text-ink/40 md:text-xl">{growing}</p>
             </div>
+            <p className="mt-6 text-center text-lg leading-6 text-ink/40 md:hidden">{growing}</p>
           </Reveal>
         </div>
       </div>
@@ -198,7 +207,8 @@ function PlaceRail({ places: list }: { places: readonly { name: string; area: st
           </li>
         ))}
       </ul>
-      <div className="flex items-center gap-3">
+      <RailProgress />
+      <div className="hidden items-center gap-3 md:flex">
         <button onClick={() => page(-1)} aria-label="Previous locations"
           className="flex h-[43px] w-[43px] items-center justify-center rounded-full bg-ink/20 text-white transition hover:bg-ink/30">
           <Chevron dir="left" />
@@ -237,6 +247,14 @@ function Chevron({ dir }: { dir: "left" | "right" }) {
     <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden
       className={dir === "left" ? "rotate-180" : ""}>
       <path d="m9 5 7 7-7 7" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function SelectChevron() {
+  return (
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden className="shrink-0 text-ink/60">
+      <path d="m6 9 6 6 6-6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }

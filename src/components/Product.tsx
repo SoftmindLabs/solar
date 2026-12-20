@@ -19,7 +19,7 @@ export function ProductSpecs() {
 export function ProductHighlights() {
   const { title, items } = product.highlights;
   return (
-    <section className="bg-sand px-6 py-[90px] md:px-[60px]">
+    <section className="bg-sand px-6 py-[60px] md:py-[90px] md:px-[60px]">
       <SectionHead title={title} className="px-6" />
       <div className="mt-16"><FeatureRows items={items} /></div>
     </section>
@@ -30,10 +30,10 @@ export function ProductHighlights() {
 export function Engineering() {
   const { title, points, modes, image } = product.engineering;
   return (
-    <section className="bg-night px-6 py-[90px] md:px-[60px] text-cream">
+    <section className="bg-night px-6 py-[60px] md:py-[90px] md:px-[60px] text-cream">
       <div className="mx-auto max-w-[1320px]">
         <Reveal>
-          <h2 className="h-display text-4xl md:text-[56px]">
+          <h2 className="h-display text-[28px] leading-[36px] md:text-[56px]">
             {title.map((l) => <span key={l} className="block">{l}</span>)}
           </h2>
         </Reveal>
@@ -66,7 +66,7 @@ export function Engineering() {
 export function DesignSection() {
   const { title, subtitle, items } = product.design;
   return (
-    <section className="bg-sand px-6 py-[90px] md:px-[60px]">
+    <section className="bg-sand px-6 py-[60px] md:py-[90px] md:px-[60px]">
       <SectionHead title={title} subtitle={subtitle} className="px-6" />
       <div className="mx-auto mt-14 grid max-w-[1320px] gap-6 px-6 md:grid-cols-3">
         {items.map((d, i) => (
@@ -91,7 +91,7 @@ export function DesignSection() {
 export function UtilitySection() {
   const { title, items, image } = product.utility;
   return (
-    <section className="bg-cream px-6 py-[90px] md:px-[60px]">
+    <section className="bg-cream px-6 py-[60px] md:py-[90px] md:px-[60px]">
       <div className="mx-auto max-w-[1320px]">
         <SectionHead title={title} align="left" />
         <div className="mt-12 grid items-center gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
@@ -118,7 +118,7 @@ export function UtilitySection() {
 export function Protection() {
   const { title, subtitle, items, cta, note } = product.protection;
   return (
-    <section className="bg-sand px-6 py-[90px] md:px-[60px]">
+    <section className="bg-sand px-6 py-[60px] md:py-[90px] md:px-[60px]">
       <div className="mx-auto max-w-[1320px]">
         <SectionHead title={title} subtitle={subtitle} align="left" />
         <div className="mt-12"><PointGrid items={items} columns={3} tone="card" /></div>

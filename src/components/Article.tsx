@@ -11,7 +11,7 @@ export function ArticleHeader({ article }: { article: ArticleType }) {
         <p className="text-base text-ink/50">
           <span className="font-semibold text-ink/70">{article.source}</span> · {article.date}
         </p>
-        <h1 className="h-display mt-5 text-3xl md:text-[44px]">{article.title}</h1>
+        <h1 className="h-display mt-5 text-[26px] leading-[34px] md:text-[44px]">{article.title}</h1>
       </Reveal>
     </section>
   );

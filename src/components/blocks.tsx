@@ -16,7 +16,7 @@ export function SectionHead({
   return (
     <Reveal className={`${align === "center" ? "mx-auto max-w-3xl text-center" : "max-w-2xl"} ${className}`}>
       {eyebrow && <p className="mb-4 text-lg font-semibold uppercase tracking-wide text-brand">{eyebrow}</p>}
-      <h2 className="h-display text-4xl md:text-[56px]">
+      <h2 className="h-display text-[28px] leading-[36px] md:text-[56px]">
         {lines.map((l, i) => <span key={l} className="block">{l}{i < lines.length - 1 ? "" : ""}</span>)}
       </h2>
       {subtitle && <p className={`mt-5 text-xl text-ink/60 ${align === "center" ? "mx-auto" : ""}`}>{subtitle}</p>}
@@ -120,7 +120,7 @@ export function FeatureRows({ items, tone = "light" }: { items: readonly Feature
             <Image src={f.image} alt="" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
           </Reveal>
           <Reveal delay={0.1}>
-            <h3 className="h-display text-3xl md:text-[38px]">{f.title}</h3>
+            <h3 className="h-display text-[22px] md:text-[38px]">{f.title}</h3>
             <p className={`mt-4 text-lg leading-relaxed md:text-xl ${tone === "dark" ? "text-cream/70" : "text-ink/65"}`}>{f.text}</p>
           </Reveal>
         </div>
@@ -130,15 +130,17 @@ export function FeatureRows({ items, tone = "light" }: { items: readonly Feature
 }
 
 /** Pill-shaped text link with the reference's arrow hover. */
-export function ArrowLink({ href, children, tone = "dark" }: { href: string; children: React.ReactNode; tone?: "dark" | "light" | "plain" }) {
+export function ArrowLink({ href, children, tone = "dark", full = false }: { href: string; children: React.ReactNode; tone?: "dark" | "light" | "plain"; full?: boolean }) {
   const cls = {
     dark: "bg-night text-white hover:bg-brand",
     light: "bg-white text-ink hover:bg-cream",
     plain: "text-brand-600 hover:text-brand",
   }[tone];
   const pad = tone === "plain" ? "" : "rounded-full px-8 py-4";
+  // The reference runs its primary buttons full width on phones.
+  const box = full ? "flex w-full justify-center md:inline-flex md:w-auto" : "inline-flex";
   return (
-    <Link href={href} className={`group inline-flex items-center gap-2 text-lg font-semibold transition md:text-xl ${pad} ${cls}`}>
+    <Link href={href} className={`group ${box} items-center gap-2 text-lg font-semibold transition md:text-xl ${pad} ${cls}`}>
       {children} <Arrow />
     </Link>
   );

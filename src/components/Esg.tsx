@@ -7,7 +7,7 @@ import { SectionHead, PointGrid, FeatureRows, Eyebrow } from "./blocks";
 export function Pillars() {
   const { title, subtitle, items } = esg.pillars;
   return (
-    <section className="bg-cream px-6 py-[90px] md:px-[60px]">
+    <section className="bg-cream px-6 py-[60px] md:py-[90px] md:px-[60px]">
       <div className="mx-auto max-w-[1320px]">
         <SectionHead title={title} subtitle={subtitle} align="left" />
         <div className="mt-12"><PointGrid items={items} columns={4} tone="card" numbered /></div>
@@ -20,14 +20,14 @@ export function Pillars() {
 export function MeasuredProgress() {
   const { title, subtitle, items, image } = esg.progress;
   return (
-    <section className="bg-sand px-6 py-[90px] md:px-[60px]">
+    <section className="bg-sand px-6 py-[60px] md:py-[90px] md:px-[60px]">
       <div className="mx-auto max-w-[1320px]">
         <div className="grid items-center gap-10 md:grid-cols-2 md:gap-16">
           <Reveal className="relative aspect-4/3 overflow-hidden rounded-[30px]">
             <Image src={image} alt="" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
           </Reveal>
           <Reveal delay={0.1}>
-            <h2 className="h-display text-3xl md:text-5xl">{title}</h2>
+            <h2 className="h-display text-[26px] leading-[34px] md:text-5xl">{title}</h2>
             <p className="mt-5 text-lg text-ink/65 md:text-xl">{subtitle}</p>
           </Reveal>
         </div>
@@ -41,7 +41,7 @@ export function MeasuredProgress() {
 export function FounderNote() {
   const { quote, name, role, image } = esg.founder;
   return (
-    <section className="bg-night px-6 py-[90px] md:px-[60px] text-cream">
+    <section className="bg-night px-6 py-[60px] md:py-[90px] md:px-[60px] text-cream">
       <div className="mx-auto grid max-w-[1320px] items-center gap-10 px-6 md:grid-cols-[1fr_2fr] md:gap-16">
         <Reveal className="relative mx-auto aspect-square w-48 overflow-hidden rounded-full md:w-full md:rounded-[30px]">
           <Image src={image} alt="" fill sizes="(min-width: 768px) 30vw, 12rem" className="object-cover" />
@@ -60,7 +60,7 @@ export function FounderNote() {
 export function PeopleCommunities() {
   const { title, subtitle, items } = esg.people;
   return (
-    <section className="bg-cream px-6 py-[90px] md:px-[60px]">
+    <section className="bg-cream px-6 py-[60px] md:py-[90px] md:px-[60px]">
       <SectionHead title={title} subtitle={subtitle} className="px-6" />
       <div className="mt-16"><FeatureRows items={items} /></div>
     </section>
@@ -71,7 +71,7 @@ export function PeopleCommunities() {
 export function GovernanceGrid() {
   const { title, subtitle, items } = esg.governance;
   return (
-    <section className="bg-sand px-6 py-[90px] md:px-[60px]">
+    <section className="bg-sand px-6 py-[60px] md:py-[90px] md:px-[60px]">
       <div className="mx-auto max-w-[1320px]">
         <SectionHead title={title} subtitle={subtitle} align="left" />
         <div className="mt-12 grid gap-px overflow-hidden rounded-[24px] bg-ink/10 md:grid-cols-2">
@@ -91,7 +91,7 @@ export function GovernanceGrid() {
 export function Reports() {
   const { title, subtitle, featured, documents } = esg.reports;
   return (
-    <section className="bg-cream px-6 py-[90px] md:px-[60px]">
+    <section className="bg-cream px-6 py-[60px] md:py-[90px] md:px-[60px]">
       <div className="mx-auto max-w-[1320px]">
         <SectionHead title={title} subtitle={subtitle} align="left" />
 

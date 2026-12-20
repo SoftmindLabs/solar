@@ -18,22 +18,31 @@ const Chevron = ({ open }: { open?: boolean }) => (
 
 const linkCls = "rounded-[30px] px-4 py-2 text-base font-semibold -tracking-[0.02em] text-ink transition hover:bg-sand";
 
-function CountryStrip({ onClose }: { onClose: () => void }) {
+function CountryStrip({ onClose, innerRef }: { onClose: () => void; innerRef: React.Ref<HTMLDivElement> }) {
   return (
-    <div className="fixed inset-x-0 top-0 z-50 bg-sand px-6 py-3.5 shadow-[0_1px_0_0_rgba(24,24,27,0.08)]">
-      <div className="mx-auto flex max-w-[1366px] items-center gap-4">
-        <p className="flex-1 truncate text-sm text-ink">
-          Choose your region to see prices, system sizes and service hubs for your location.
-        </p>
-        <select aria-label="Region"
-          className="h-[46px] w-[180px] rounded-[10px] border border-ink/15 bg-white px-3.5 py-[11px] text-sm outline-none">
-          <option>Greater Accra</option><option>Ashanti</option><option>Western</option>
-          <option>Central</option><option>Northern</option><option>Volta</option>
-        </select>
-        <button onClick={onClose} className="rounded-[10px] bg-ink px-[22px] py-3 text-[15px] font-medium text-cream">
-          Continue
-        </button>
-        <button onClick={onClose} aria-label="Dismiss" className="p-1 text-2xl leading-none text-ink/70">×</button>
+    <div ref={innerRef} className="fixed inset-x-0 top-0 z-50 bg-sand px-6 py-3.5 shadow-[0_1px_0_0_rgba(24,24,27,0.08)]">
+      {/* Phones stack it the way the reference does: the sentence wraps on its own
+          row with the dismiss at its right, then the region picker and Continue. */}
+      <div className="mx-auto flex max-w-[1366px] flex-col gap-3 lg:flex-row lg:items-center lg:gap-4">
+        <div className="flex items-start gap-3">
+          <p className="flex-1 text-sm text-ink lg:truncate">
+            Choose your region to see prices, system sizes and service hubs for your location.
+          </p>
+          <button onClick={onClose} aria-label="Dismiss"
+            className="-mt-1 p-1 text-2xl leading-none text-ink/70 lg:hidden">×</button>
+        </div>
+        <div className="flex items-center gap-3 lg:gap-4">
+          <select aria-label="Region"
+            className="h-[46px] flex-1 rounded-[10px] border border-ink/15 bg-white px-3.5 py-[11px] text-sm outline-none lg:w-[180px] lg:flex-none">
+            <option>Greater Accra</option><option>Ashanti</option><option>Western</option>
+            <option>Central</option><option>Northern</option><option>Volta</option>
+          </select>
+          <button onClick={onClose} className="shrink-0 rounded-[10px] bg-ink px-[22px] py-3 text-[15px] font-medium text-cream">
+            Continue
+          </button>
+          <button onClick={onClose} aria-label="Dismiss"
+            className="hidden p-1 text-2xl leading-none text-ink/70 lg:block">×</button>
+        </div>
       </div>
     </div>
   );
@@ -44,6 +53,8 @@ export function Nav() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [dropOpen, setDropOpen] = useState(false);
   const [strip, setStrip] = useState(true);
+  const stripRef = useRef<HTMLDivElement>(null);
+  const [stripH, setStripH] = useState(74);
   const lastY = useRef(0);
 
   // Bar slides up by 150px on scroll down and returns on scroll up, as on the reference.
@@ -64,18 +75,30 @@ export function Nav() {
     return () => window.removeEventListener("click", close);
   }, [dropOpen]);
 
+  // The region strip wraps to two rows on phones, so its height drives both the
+  // spacer and the nav's offset rather than a fixed number.
+  useEffect(() => {
+    const el = stripRef.current;
+    if (!strip || !el) return;
+    const read = () => setStripH(el.offsetHeight);
+    read();
+    const ro = new ResizeObserver(read);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [strip]);
+
   return (
     <>
       {strip && (
         <>
-          <CountryStrip onClose={() => setStrip(false)} />
-          <div className="h-[74px]" aria-hidden />
+          <CountryStrip innerRef={stripRef} onClose={() => setStrip(false)} />
+          <div style={{ height: stripH }} aria-hidden />
         </>
       )}
 
       <header
         className={`fixed inset-x-5 z-50 transition-all duration-300 ${hidden && !menuOpen ? "-translate-y-[150px]" : ""}`}
-        style={{ top: strip ? 94 : 20 }}
+        style={{ top: strip ? stripH + 20 : 20 }}
       >
         <nav className="relative flex h-15 items-center justify-between rounded-[30px] bg-white py-4 pl-7 pr-2 shadow-[0_2px_8px_rgba(0,0,0,0.1)]">
           <Link href="/" aria-label={site.brand} className="shrink-0 text-ink"><Logo /></Link>
@@ -106,7 +129,7 @@ export function Nav() {
               className="hidden whitespace-nowrap rounded-[100px] bg-cream px-[18px] py-2.5 text-base font-semibold -tracking-[0.02em] text-ink transition hover:bg-sand sm:inline-block">
               {site.nav.cta.label}
             </Link>
-            <button className="grid h-11 w-11 place-items-center rounded-full text-ink lg:hidden" aria-label="Menu"
+            <button className="grid h-11 w-11 place-items-center rounded-full bg-sand text-ink transition hover:bg-cream lg:hidden" aria-label="Menu"
               aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <path d={menuOpen ? "M6 6l12 12M18 6 6 18" : "M4 8h16M4 16h16"} />

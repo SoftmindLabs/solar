@@ -14,10 +14,10 @@ export function AlwaysOn() {
   const allDown = down.length === systems.length;
 
   return (
-    <section className="bg-night px-6 py-[90px] md:px-[60px] text-cream">
+    <section className="bg-night px-6 py-[60px] md:py-[90px] md:px-[60px] text-cream">
       <div className="mx-auto max-w-[1320px]">
         <Reveal>
-          <h2 className="h-display text-3xl md:text-5xl">{title}</h2>
+          <h2 className="h-display text-[26px] leading-[34px] md:text-5xl">{title}</h2>
           <p className="mt-5 text-lg text-cream/70 md:text-xl">{subtitle}</p>
           <p className="mt-2 text-lg font-semibold text-brand-100">{prompt}</p>
         </Reveal>

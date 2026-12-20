@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { home } from "@/content/home";
-import { Reveal } from "./ui";
+import { Reveal, RailProgress } from "./ui";
 import { ArrowLink } from "./blocks";
 
 /**
@@ -13,7 +13,7 @@ export function ImpactGrid() {
   const { title, awards, stats, photos, closing, cta } = home.impact;
 
   return (
-    <section className="bg-brand-100 py-[90px]">
+    <section className="bg-brand-100 py-[60px] md:py-[90px]">
       <div className="mx-auto flex max-w-[1310px] flex-col gap-[59px] px-6 md:px-0">
         <Reveal>
           <h2 className="h-display text-center text-[28px] leading-[36px] md:text-[56px] md:leading-[67px]">
@@ -46,6 +46,7 @@ export function ImpactGrid() {
             <StatTile stat={stats[3]} delay={0.22} />
           </div>
         </div>
+        <RailProgress className="-mt-8" />
 
         <Reveal delay={0.2} className="flex flex-col items-center gap-4 border-t border-ink/10 pt-8 text-center md:flex-row md:flex-wrap md:justify-between md:gap-6 md:text-left">
           <p className="max-w-3xl text-[16px] font-semibold md:text-[18px]">{closing}</p>

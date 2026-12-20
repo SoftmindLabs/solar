@@ -7,11 +7,11 @@ export function Testimonials() {
   const { title, items } = site.testimonials;
   const loop = [...items, ...items]; // duplicated for a seamless marquee
   return (
-    <section id="reviews" className="overflow-hidden bg-[linear-gradient(180deg,#f2f1f6_0%,#fbfaf9_295px,#fbfaf9_100%)] py-[90px]">
+    <section id="reviews" className="overflow-hidden bg-[linear-gradient(180deg,#f2f1f6_0%,#fbfaf9_295px,#fbfaf9_100%)] py-[60px] md:py-[90px]">
       <BandDefs />
       <Reveal className="flex items-center justify-center">
         <DiamondBand className="hidden h-[60px] min-w-0 flex-1 md:block" />
-        <h2 className="h-display w-full px-6 text-left text-4xl md:w-auto md:shrink-0 md:text-center md:text-[56px] md:leading-[60px]">{title}</h2>
+        <h2 className="h-display w-full px-6 text-left text-[28px] leading-[36px] md:w-auto md:shrink-0 md:text-center md:text-[56px] md:leading-[60px]">{title}</h2>
         <DiamondBand className="hidden h-[60px] min-w-0 flex-1 md:block" />
       </Reveal>
       <div className="mt-15 flex w-max animate-marquee gap-5">

@@ -14,9 +14,9 @@ export function EnquiryForm() {
   const f = support.form;
 
   return (
-    <section id="contact" className="scroll-mt-24 bg-sand px-6 py-[90px] md:px-[60px]">
+    <section id="contact" className="scroll-mt-24 bg-sand px-6 py-[60px] md:py-[90px] md:px-[60px]">
       <div className="mx-auto max-w-3xl px-6">
-        <Reveal><h2 className="h-display text-3xl md:text-5xl">{f.title}</h2></Reveal>
+        <Reveal><h2 className="h-display text-[26px] leading-[34px] md:text-5xl">{f.title}</h2></Reveal>
         <Reveal delay={0.1}>
           <form action={action} className="mt-10 grid gap-5 rounded-[30px] bg-white p-8 md:grid-cols-2 md:p-10">
             <label className="grid gap-2 md:col-span-1">
@@ -69,7 +69,7 @@ export function EnquiryForm() {
 export function SupportDocuments() {
   const { title, items, cta } = support.documents;
   return (
-    <section className="bg-cream px-6 py-[90px] md:px-[60px]">
+    <section className="bg-cream px-6 py-[60px] md:py-[90px] md:px-[60px]">
       <div className="mx-auto max-w-[1320px]">
         <SectionHead title={title} align="left" />
         <div className="mt-12 grid gap-6 md:grid-cols-3">
@@ -92,10 +92,10 @@ export function SupportDocuments() {
 export function LocalTeams() {
   const { title, subtitle, labels, offices } = support.teams;
   return (
-    <section className="bg-night px-6 py-[90px] md:px-[60px] text-cream">
+    <section className="bg-night px-6 py-[60px] md:py-[90px] md:px-[60px] text-cream">
       <div className="mx-auto max-w-[1320px]">
         <Reveal>
-          <h2 className="h-display text-3xl md:text-5xl">{title}</h2>
+          <h2 className="h-display text-[26px] leading-[34px] md:text-5xl">{title}</h2>
           <p className="mt-4 max-w-2xl text-lg text-cream/70 md:text-xl">{subtitle}</p>
         </Reveal>
         <div className="mt-12 grid gap-5 sm:grid-cols-2">
@@ -125,7 +125,7 @@ export function Faq() {
   const shown = showAll ? items : items.slice(0, 6);
 
   return (
-    <section id="faq" className="scroll-mt-24 bg-cream px-6 py-[90px] md:px-[60px]">
+    <section id="faq" className="scroll-mt-24 bg-cream px-6 py-[60px] md:py-[90px] md:px-[60px]">
       <div className="mx-auto max-w-4xl px-6">
         <SectionHead title={title} subtitle={subtitle} align="left" />
         <ul className="mt-10 divide-y divide-ink/10 border-y border-ink/10">

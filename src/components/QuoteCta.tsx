@@ -16,14 +16,14 @@ export function QuoteCta() {
   const [state, action, pending] = useActionState<LeadState, FormData>(submitLead, null);
 
   return (
-    <section id="quote" className="relative overflow-hidden px-6 pt-[90px] pb-[114px] md:px-[60px]">
+    <section id="quote" className="relative overflow-hidden px-6 pt-[60px] md:pt-[90px] pb-[114px] md:px-[60px]">
       <Image src={image} alt="" fill sizes="100vw" className="-z-20 object-cover" />
       <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,#fbfaf7_0%,#fbfaf7_28%,rgba(251,250,247,0.78)_48%,rgba(251,250,247,0)_68%)]" />
       <div className="absolute inset-x-0 bottom-0 -z-10 h-32 bg-gradient-to-b from-transparent to-night" />
 
       <Reveal className="relative mx-auto flex min-h-[336px] max-w-[1320px] flex-col justify-between gap-10">
         <div className="flex flex-col gap-3">
-          <h2 className="h-display max-w-[471px] text-4xl md:text-[56px] md:leading-[60px]">
+          <h2 className="h-display max-w-[471px] text-[28px] leading-[36px] md:text-[56px] md:leading-[60px]">
             {title[0]}<br />{title[1]}
           </h2>
           <p className="text-[20px] leading-[30px] tracking-[-0.4px] text-ink/60">{subtitle}</p>

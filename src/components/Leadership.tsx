@@ -8,10 +8,10 @@ export function LeadershipGroups() {
   return (
     <>
       {leadership.groups.map((g, gi) => (
-        <section key={g.title.join(" ")} className={gi % 2 ? "bg-sand py-[90px]" : "bg-cream py-[90px]"}>
+        <section key={g.title.join(" ")} className={gi % 2 ? "bg-sand py-[60px] md:py-[90px]" : "bg-cream py-[60px] md:py-[90px]"}>
           <div className="mx-auto max-w-[1320px]">
             <Reveal>
-              <h2 className="h-display text-4xl md:text-[56px]">
+              <h2 className="h-display text-[28px] leading-[36px] md:text-[56px]">
                 {g.title.map((l) => <span key={l} className="block">{l}</span>)}
               </h2>
             </Reveal>

@@ -11,9 +11,9 @@ export function Finishes() {
   const [active, setActive] = useState(0);
 
   return (
-    <section className="bg-cream px-6 py-[90px] md:px-[60px]">
+    <section className="bg-cream px-6 py-[60px] md:py-[90px] md:px-[60px]">
       <div className="mx-auto max-w-[1320px]">
-        <Reveal><h2 className="h-display text-center text-4xl md:text-[56px]">{title}</h2></Reveal>
+        <Reveal><h2 className="h-display text-center text-[28px] leading-[36px] md:text-[56px]">{title}</h2></Reveal>
 
         <Reveal delay={0.1} className="relative mt-12 aspect-16/9 overflow-hidden rounded-[30px] bg-sand">
           {options.map((o, i) => (

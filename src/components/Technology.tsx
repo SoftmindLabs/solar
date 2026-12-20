@@ -26,11 +26,11 @@ export function TechIntro() {
 export function AppShowcase({ dark = true }: { dark?: boolean }) {
   const { eyebrow, title, subtitle, items, image } = technology.app;
   return (
-    <section className={`py-[90px] ${dark ? "bg-night text-cream" : "bg-cream"}`}>
+    <section className={`py-[60px] md:py-[90px] ${dark ? "bg-night text-cream" : "bg-cream"}`}>
       <div className="mx-auto max-w-[1320px]">
         <Reveal>
           <Eyebrow tone={dark ? "dark" : "light"}>{eyebrow}</Eyebrow>
-          <h2 className="h-display mt-4 text-3xl md:text-5xl">
+          <h2 className="h-display mt-4 text-[26px] leading-[34px] md:text-5xl">
             {title.map((l) => <span key={l} className="block">{l}</span>)}
           </h2>
           <p className={`mt-5 max-w-2xl text-lg md:text-xl ${dark ? "text-cream/70" : "text-ink/60"}`}>{subtitle}</p>
@@ -61,7 +61,7 @@ export function TechFeatures() {
   return (
     <>
       {technology.features.map((f, idx) => (
-        <section key={f.eyebrow} className={idx % 2 ? "bg-sand py-[90px]" : "bg-cream py-[90px]"}>
+        <section key={f.eyebrow} className={idx % 2 ? "bg-sand py-[60px] md:py-[90px]" : "bg-cream py-[60px] md:py-[90px]"}>
           <div className="mx-auto max-w-[1320px]">
             <div className="grid items-center gap-10 md:grid-cols-2 md:gap-16">
               <Reveal className={`relative aspect-4/3 overflow-hidden rounded-[30px] ${idx % 2 ? "md:order-2" : ""}`}>
@@ -69,7 +69,7 @@ export function TechFeatures() {
               </Reveal>
               <Reveal delay={0.1}>
                 <Eyebrow>{f.eyebrow}</Eyebrow>
-                <h2 className="h-display mt-4 text-3xl md:text-5xl">{f.title}</h2>
+                <h2 className="h-display mt-4 text-[26px] leading-[34px] md:text-5xl">{f.title}</h2>
                 <p className="mt-5 text-lg text-ink/65 md:text-xl">{f.text}</p>
               </Reveal>
             </div>

@@ -29,7 +29,7 @@ export function StorageIntro() {
                 <Image src={b.image} alt="" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
               </Reveal>
               <Reveal delay={0.1}>
-                <h2 className="h-display text-3xl md:text-[36px]">{b.title}</h2>
+                <h2 className="h-display text-[26px] leading-[34px] md:text-[36px]">{b.title}</h2>
                 <p className="mt-4 text-lg leading-relaxed text-cream/70 md:text-xl">{b.text}</p>
               </Reveal>
             </div>
@@ -44,7 +44,7 @@ export function StorageIntro() {
 export function BatteryBuilt() {
   const { title, subtitle, points } = storage.built;
   return (
-    <section className="bg-cream px-6 py-[90px] md:px-[60px]">
+    <section className="bg-cream px-6 py-[60px] md:py-[90px] md:px-[60px]">
       <div className="mx-auto max-w-[1320px]">
         <SectionHead title={title} subtitle={subtitle} align="left" />
         <div className="mt-12"><PointGrid items={points} columns={4} tone="card" /></div>
@@ -59,7 +59,7 @@ export function SimulatorHeader() {
     <section className="bg-sand pt-24">
       <div className="mx-auto max-w-[1320px]">
         <Reveal>
-          <h2 className="h-display text-4xl md:text-[56px]">
+          <h2 className="h-display text-[28px] leading-[36px] md:text-[56px]">
             {storage.simulatorHeader.title.map((l) => <span key={l} className="block">{l}</span>)}
           </h2>
         </Reveal>

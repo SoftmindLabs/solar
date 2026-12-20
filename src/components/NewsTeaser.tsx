@@ -1,5 +1,5 @@
 import { news } from "@/content/news";
-import { Reveal } from "./ui";
+import { Reveal, RailProgress } from "./ui";
 import { ArrowLink } from "./blocks";
 import { NewsCard } from "./NewsCard";
 
@@ -7,7 +7,7 @@ import { NewsCard } from "./NewsCard";
 export function NewsTeaser() {
   const items = news.articles.slice(0, 3);
   return (
-    <section className="bg-cream px-6 py-[90px] md:px-[60px]">
+    <section className="bg-cream px-6 py-[60px] md:py-[90px] md:px-[60px]">
       <div className="mx-auto max-w-[1320px]">
         <Reveal className="flex flex-wrap items-end justify-between gap-6">
           <h2 className="h-display text-[28px] leading-[36px] md:text-[56px]">{news.teaser.title}</h2>
@@ -20,6 +20,7 @@ export function NewsTeaser() {
             </div>
           ))}
         </div>
+        <RailProgress />
       </div>
     </section>
   );

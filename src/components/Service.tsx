@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useRef } from "react";
 import { home } from "@/content/home";
 import { photo, img } from "@/content/img";
-import { Reveal } from "./ui";
+import { Reveal, RailProgress } from "./ui";
 
 const { title, promises, directions } = home.service;
 const places = home.findUs.places;
@@ -27,7 +27,7 @@ export function Service() {
   const scroll = (dir: number) => track.current?.scrollBy({ left: dir * 384, behavior: "smooth" });
 
   return (
-    <section id="service" className="scroll-mt-24 bg-lilac pb-[90px]">
+    <section id="service" className="scroll-mt-24 bg-lilac pb-[60px] md:pb-[90px]">
       {/* Full-bleed service-bay photo, fading into the band — as in the reference. */}
       <div className="relative h-[260px] w-full md:h-[690px]">
         <Image src={img(photo.installerCrew, 2000)} alt="" fill sizes="100vw" className="object-cover" />
@@ -50,6 +50,7 @@ export function Service() {
             </Reveal>
           ))}
         </div>
+        <RailProgress />
 
         <div className="mt-15 flex flex-wrap items-center gap-3">
           <span className="rounded-full bg-white px-5 py-2.5 text-base font-semibold">🇬🇭 {home.findUs.country}</span>
@@ -73,8 +74,9 @@ export function Service() {
           </Reveal>
         ))}
       </div>
+      <RailProgress />
 
-      <div className="mx-auto mt-10 flex w-fit items-center gap-4 rounded-[50px] bg-white p-2">
+      <div className="mx-auto mt-10 hidden w-fit items-center gap-4 rounded-[50px] bg-white p-2 md:flex">
         {[-1, 1].map((d) => (
           <button key={d} onClick={() => scroll(d)} aria-label={d < 0 ? "Previous" : "Next"}
             className="grid h-[50px] w-[50px] place-items-center rounded-[25px] bg-night text-white transition hover:bg-brand">

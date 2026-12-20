@@ -36,3 +36,41 @@ export function CountUp({ value, decimals = 0, suffix = "" }: { value: number; d
 export function Arrow() {
   return <span aria-hidden className="inline-block transition-transform group-hover:translate-x-1">→</span>;
 }
+
+/**
+ * The scroll indicator the reference puts under every rail on phones: a short
+ * dark bar on a light track. Attaches to its immediately preceding sibling, so
+ * it works as a leaf in both server and client sections — just drop it right
+ * after the scrolling element. Arrow buttons are desktop-only in the reference.
+ */
+export function RailProgress({ className = "", tone = "dark" }: { className?: string; tone?: "dark" | "light" }) {
+  const self = useRef<HTMLDivElement>(null);
+  const [p, setP] = useState(-1);
+
+  useEffect(() => {
+    const rail = self.current?.previousElementSibling as HTMLElement | null;
+    if (!rail) return;
+    const read = () => {
+      const max = rail.scrollWidth - rail.clientWidth;
+      setP(max > 8 ? rail.scrollLeft / max : -1);
+    };
+    read();
+    rail.addEventListener("scroll", read, { passive: true });
+    const ro = new ResizeObserver(read);
+    ro.observe(rail);
+    return () => {
+      rail.removeEventListener("scroll", read);
+      ro.disconnect();
+    };
+  }, []);
+
+  const track = tone === "dark" ? "bg-ink/15" : "bg-white/25";
+  const bar = tone === "dark" ? "bg-ink" : "bg-white";
+  return (
+    <div ref={self} aria-hidden
+      className={`mx-auto mt-6 h-[3px] w-[104px] rounded-full md:hidden ${track} ${p < 0 ? "opacity-0" : ""} ${className}`}>
+      <div className={`h-[3px] w-[34px] rounded-full ${bar}`}
+        style={{ transform: `translateX(${Math.max(0, p) * 70}px)` }} />
+    </div>
+  );
+}

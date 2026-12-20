@@ -24,12 +24,12 @@ export function SavingsCalculator() {
   const pct = ((bill - s.min) / (s.max - s.min)) * 100;
 
   return (
-    <section id="savings" className="bg-mint-50 px-6 py-[90px] md:px-[60px]">
-      <div className="mx-auto grid max-w-[1320px] items-center gap-12 px-6 lg:grid-cols-2">
+    <section id="savings" className="bg-mint-50 px-6 py-[60px] md:py-[90px] md:px-[60px]">
+      <div className="mx-auto grid max-w-[1320px] items-center gap-8 md:gap-12 md:px-6 lg:grid-cols-2">
         <Reveal>
-          <h2 className="h-display text-5xl md:text-[56px]">{s.title[0]}<br />{s.title[1]}</h2>
-          <p className="mt-4 text-xl text-ink/60">{s.subtitle}</p>
-          <div className="mt-14 flex items-end justify-between gap-4 text-lg md:text-xl">
+          <h2 className="h-display text-[28px] leading-[36px] md:text-[56px]">{s.title[0]}<br />{s.title[1]}</h2>
+          <p className="mt-3 text-[17px] leading-[26px] text-ink/60 md:mt-4 md:text-xl">{s.subtitle}</p>
+          <div className="mt-8 flex items-baseline justify-between gap-4 text-[15px] md:mt-14 md:text-xl">
             <label htmlFor="bill">{s.question}</label>
             <span className="shrink-0 font-semibold">{money(bill)}/mo</span>
           </div>
@@ -45,7 +45,7 @@ export function SavingsCalculator() {
         </Reveal>
 
         <Reveal delay={0.15}>
-          <div className="relative overflow-hidden rounded-[24px] bg-leaf px-10 pb-9 pt-10 text-center text-cream">
+          <div className="relative overflow-hidden rounded-[24px] bg-leaf px-6 pb-7 pt-8 text-center text-cream md:px-10 md:pb-9 md:pt-10">
             <div className="pointer-events-none absolute -left-20 top-1/2 h-72 w-72 -translate-y-1/2 rounded-full bg-lime-400/25 blur-3xl" />
             <div className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-gold/30 blur-2xl" />
 
@@ -54,7 +54,7 @@ export function SavingsCalculator() {
             <Coins className="absolute -left-7 top-[22px] hidden md:block" />
             <Wallet className="absolute left-[70%] top-[30%] hidden rotate-[-20deg] md:block" />
             <div className="relative">
-              <div className="font-[family-name:var(--font-display)] text-[56px] font-semibold leading-none">{money(monthly)}</div>
+              <div className="font-[family-name:var(--font-display)] text-[38px] font-semibold leading-none md:text-[56px]">{money(monthly)}</div>
               <p className="mt-3 text-xl">saved every month with solar</p>
               <hr className="mx-auto my-6 border-white/15" />
               <p className="font-[family-name:var(--font-hand)] text-2xl font-bold text-gold">Over {s.years} years, that&apos;s</p>

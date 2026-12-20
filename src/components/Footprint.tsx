@@ -10,9 +10,9 @@ import { CountUp, Reveal } from "./ui";
 export function Footprint() {
   const { title, stats } = home.footprint;
   return (
-    <section className="relative overflow-clip bg-[linear-gradient(180deg,#edf2fc_0%,#e0e7ff_100%)] px-6 pt-[90px] pb-12 md:px-0">
+    <section className="relative overflow-clip bg-[linear-gradient(180deg,#edf2fc_0%,#e0e7ff_100%)] px-6 pt-[60px] md:pt-[90px] pb-12 md:px-0">
       <Reveal>
-        <h2 className="h-display mx-auto max-w-[623px] text-center text-4xl leading-[1.2] md:text-[56px] md:leading-[67px]">
+        <h2 className="h-display mx-auto max-w-[623px] text-center text-[28px] leading-[1.2] md:text-[56px] md:leading-[67px]">
           {title.map((l) => (
             <span key={l} className="block">{l}</span>
           ))}
@@ -30,9 +30,10 @@ export function Footprint() {
         />
       </div>
 
-      <div className="relative mx-auto mt-6 flex max-w-[1247px] flex-wrap justify-between gap-y-8 px-6 md:px-0">
+      <div className="relative mx-auto mt-6 grid max-w-[1247px] grid-cols-2 gap-y-8 px-6 md:flex md:flex-wrap md:justify-between md:px-0">
         {stats.map((s, i) => (
-          <Reveal key={s.label} delay={i * 0.1} className="flex min-w-[140px] flex-1 flex-col items-center">
+          <Reveal key={s.label} delay={i * 0.1}
+            className={`flex flex-col items-center border-brand/15 md:min-w-[140px] md:flex-1 md:border-0 ${i % 2 === 0 ? "max-md:border-r" : ""} ${i < 2 ? "max-md:border-b max-md:pb-8" : ""}`}>
             <p className="font-[family-name:var(--font-display)] text-[32px] leading-none font-semibold tracking-[-0.88px] text-brand md:text-[44px] md:leading-[44px]">
               <CountUp value={s.value} suffix={"suffix" in s ? s.suffix : ""} />
             </p>
