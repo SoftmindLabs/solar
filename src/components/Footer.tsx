@@ -55,7 +55,7 @@ export function Footer() {
 
         <hr className="border-0 border-t border-white/10" />
 
-        <div className="flex flex-wrap items-center justify-between gap-4 pb-6 text-[16px] leading-6 tracking-[-0.32px] text-cream/60">
+        <div className="flex flex-col items-start gap-3 pb-6 text-[16px] md:flex-row md:flex-wrap md:items-center md:justify-between md:gap-4 leading-6 tracking-[-0.32px] text-cream/60">
           <span>© <Year /> {site.brand}. All rights reserved</span>
           <span className="flex items-center gap-1.5">
                         <span className="font-medium">{site.footer.region}</span>
@@ -64,9 +64,9 @@ export function Footer() {
       </div>
 
       {/* Full-bleed sunrise illustration, matching the reference's 412px artwork band. */}
-      <div aria-hidden className="relative h-[280px] w-full md:h-[412px]">
+      <div aria-hidden className="relative h-[250px] w-full md:h-[412px]">
         <div className="absolute inset-0 bg-[linear-gradient(180deg,#0f0e25_0%,#2a1f38_45%,#6b3a4a_78%,#b5695c_100%)]" />
-        <div className="absolute bottom-[22%] left-1/2 h-48 w-48 -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(255,226,199,0.95)_0%,rgba(244,180,140,0.55)_55%,transparent_72%)]" />
+        <div className="absolute bottom-[22%] left-1/2 h-28 w-28 -translate-x-1/2 rounded-full md:h-48 md:w-48 bg-[radial-gradient(circle,rgba(255,226,199,0.95)_0%,rgba(244,180,140,0.55)_55%,transparent_72%)]" />
         <svg className="absolute inset-x-0 bottom-0 w-full" viewBox="0 0 1440 220" preserveAspectRatio="none" fill="#140f1f">
           <path d="M0 150 L120 120 L260 160 L420 110 L560 150 L700 108 L860 148 L1010 112 L1180 152 L1320 120 L1440 148 V220 H0Z" />
         </svg>

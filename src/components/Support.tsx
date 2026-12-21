@@ -100,13 +100,13 @@ export function LocalTeams() {
         </Reveal>
         <div className="mt-12 grid gap-5 sm:grid-cols-2">
           {offices.map((o, i) => (
-            <Reveal key={o.region} delay={i * 0.06} className="h-full">
+            <Reveal key={o.region} delay={i * 0.06} className="h-full min-w-0">
               <div className="h-full rounded-[24px] bg-white/5 p-7">
                 <h3 className="text-xl font-semibold md:text-2xl">{o.region}</h3>
                 <dl className="mt-5 space-y-3 text-lg">
-                  <div className="flex justify-between gap-4"><dt className="text-cream/55">{labels.call}</dt><dd><a className="hover:text-brand-100" href={`tel:${o.phone.replace(/\s/g, "")}`}>{o.phone}</a></dd></div>
-                  <div className="flex justify-between gap-4"><dt className="text-cream/55">{labels.whatsapp}</dt><dd><a className="hover:text-brand-100" href={`https://wa.me/${o.whatsapp.replace(/[^\d]/g, "")}`}>{o.whatsapp}</a></dd></div>
-                  <div className="flex justify-between gap-4"><dt className="text-cream/55">{labels.email}</dt><dd><a className="hover:text-brand-100" href={`mailto:${o.email}`}>{o.email}</a></dd></div>
+                  <div className="flex flex-wrap justify-between gap-x-4 gap-y-1"><dt className="text-cream/55">{labels.call}</dt><dd className="min-w-0 break-all"><a className="hover:text-brand-100" href={`tel:${o.phone.replace(/\s/g, "")}`}>{o.phone}</a></dd></div>
+                  <div className="flex flex-wrap justify-between gap-x-4 gap-y-1"><dt className="text-cream/55">{labels.whatsapp}</dt><dd className="min-w-0 break-all"><a className="hover:text-brand-100" href={`https://wa.me/${o.whatsapp.replace(/[^\d]/g, "")}`}>{o.whatsapp}</a></dd></div>
+                  <div className="flex flex-wrap justify-between gap-x-4 gap-y-1"><dt className="text-cream/55">{labels.email}</dt><dd className="min-w-0 break-all"><a className="hover:text-brand-100" href={`mailto:${o.email}`}>{o.email}</a></dd></div>
                 </dl>
               </div>
             </Reveal>
