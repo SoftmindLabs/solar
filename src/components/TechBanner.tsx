@@ -8,7 +8,7 @@ import { Reveal, Arrow } from "./ui";
 export function TechBanner() {
   const { title, subtitle, chips, cta, image } = home.techBanner;
   return (
-    <section className="bg-[linear-gradient(180deg,#fbfaf7_0%,#ecf1fc_100%)] px-6 py-10 md:px-[60px]">
+    <section className="bg-[linear-gradient(180deg,#fbfaf7_0%,#edf8ef_100%)] px-6 py-10 md:px-[60px]">
       <div className="relative mx-auto flex max-w-[1320px] flex-col overflow-hidden rounded-[24px] bg-banner text-cream md:block md:rounded-[32px]">
         <div className="relative h-[325px] w-full shrink-0 md:absolute md:inset-y-0 md:left-[46%] md:right-0 md:h-auto md:w-auto">
           <Image src={image} alt="" fill sizes="(min-width: 768px) 55vw, 100vw" className="object-cover" />

@@ -5,7 +5,7 @@ import { ArrowLink } from "./blocks";
 
 /**
  * Home section 11 — the impact mosaic.
- * Reference: a #e0e7ff band (90/0, gap 59) holding a three-column masonry of
+ * Reference: a #d4f0da band (90/0, gap 59) holding a three-column masonry of
  * rounded-[40px] tiles — photos, cream award tiles flanked by gold laurels, and
  * cream stat tiles led by an emoji — closed by a hairline and a "learn more" row.
  */

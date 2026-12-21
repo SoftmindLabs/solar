@@ -3,14 +3,14 @@ import { CountUp, Reveal } from "./ui";
 
 /**
  * Home section 10 — "building more than rooftops".
- * Reference: padding 90/0/48, gradient #edf2fc → #e0e7ff, centred 56px Clash
+ * Reference: padding 90/0/48, gradient #eff9f1 → #d4f0da, centred 56px Clash
  * headline, a full-bleed faint globe behind, and four 44px brand-blue
  * counters spread across 1247px at the foot of the section.
  */
 export function Footprint() {
   const { title, stats } = home.footprint;
   return (
-    <section className="relative overflow-clip bg-[linear-gradient(180deg,#edf2fc_0%,#e0e7ff_100%)] px-6 pt-[60px] md:pt-[90px] pb-12 md:px-0">
+    <section className="relative overflow-clip bg-[linear-gradient(180deg,#eff9f1_0%,#d4f0da_100%)] px-6 pt-[60px] md:pt-[90px] pb-12 md:px-0">
       <Reveal>
         <h2 className="h-display mx-auto max-w-[623px] text-center text-[28px] leading-[1.2] md:text-[56px] md:leading-[67px]">
           {title.map((l) => (

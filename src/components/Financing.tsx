@@ -3,15 +3,7 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { site } from "@/content/site";
-import { home } from "@/content/home";
 import { Reveal, Arrow } from "./ui";
-
-const Chevron = () => (
-  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-    strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-    <path d="m6 9 6 6 6-6" />
-  </svg>
-);
 
 const Bolt = () => (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden className="shrink-0">
@@ -38,11 +30,6 @@ export function Financing() {
         <Reveal className="min-w-0">
           <h2 className="h-display text-[28px] leading-[36px] md:text-[56px]">{title}</h2>
           <p className="mt-4 max-w-sm text-[17px] leading-relaxed text-ink/60 md:mt-5 md:text-xl">{subtitle}</p>
-          {/* The reference carries the same region pill here as in Find us. */}
-          <label className="mt-7 flex h-[56px] w-full cursor-pointer items-center justify-between gap-2 rounded-full bg-white px-5 text-[15px] font-semibold shadow-sm md:mt-8 md:h-auto md:w-fit md:gap-3 md:py-3 md:text-base">
-            <span>{home.findUs.country}</span>
-            <Chevron />
-          </label>
         </Reveal>
 
         {/* On phones the tabs sit on the band and the white panel starts below them;

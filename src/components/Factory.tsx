@@ -7,7 +7,7 @@ import { Reveal, RailProgress } from "./ui";
 
 /**
  * Home section 12 — "Built for Ghanaian roofs".
- * Reference: padding 90/0, gap 90, gradient #e0e7ff → #fbfaf7; a header row of
+ * Reference: padding 90/0, gap 90, gradient #d4f0da → #fbfaf7; a header row of
  * kente bands flanking a centred 56px heading, a 922px centred 44px statement
  * at 40% ink, then a rail of 400x480 indigo r16 cards with the photo above an
  * 80px copy foot, and the white arrow pill.
@@ -18,7 +18,7 @@ export function Factory() {
   const scroll = (dir: number) => track.current?.scrollBy({ left: dir * 424, behavior: "smooth" });
 
   return (
-    <section className="flex flex-col items-center gap-14 bg-[linear-gradient(180deg,#e0e7ff_0%,#fbfaf7_100%)] py-[60px] md:py-[90px] md:gap-[90px]">
+    <section className="flex flex-col items-center gap-14 bg-[linear-gradient(180deg,#d4f0da_0%,#fbfaf7_100%)] py-[60px] md:py-[90px] md:gap-[90px]">
       <Reveal className="flex w-full max-w-[1310px] items-center justify-between px-6 md:px-0">
         <Kente className="hidden lg:block" />
         <h2 className="h-display max-w-[612px] text-center text-[28px] leading-[36px] md:text-[56px] md:leading-[60.48px]">

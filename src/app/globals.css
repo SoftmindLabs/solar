@@ -6,12 +6,14 @@
      Every value below is a colour the real site actually renders.
      ------------------------------------------------------------------ */
 
-  /* primary — rgb(48, 56, 252), used on every button, stat and active pill */
-  --color-brand: #3038fc;
-  --color-brand-600: #181eb8; /* rgb(24, 30, 184) — hover */
-  --color-brand-800: #3730a3; /* rgb(55, 48, 163) */
-  --color-brand-50: #eef0ff;  /* rgb(238, 240, 255) */
-  --color-brand-100: #e0e7ff; /* rgb(224, 231, 255) */
+  /* primary — Solar Green, used on every button, stat and active pill.
+     The reference's blue sat at this position; the scale below keeps the same
+     light/dark relationships so every component that used it still reads right. */
+  --color-brand: #16a82c;
+  --color-brand-600: #0f7d20; /* hover, and links on light backgrounds */
+  --color-brand-800: #0b5a17; /* deep green panels */
+  --color-brand-50: #eff9f1;  /* lightest tint — inactive pills */
+  --color-brand-100: #d4f0da; /* light tint — bands, and text on dark */
 
   /* neutrals */
   --color-cream: #fbfaf7;     /* rgb(251, 250, 247) — page + text on dark */
@@ -20,11 +22,12 @@
   --color-night: #0f0e25;     /* rgb(15, 14, 37) — deep navy panels */
   --color-muted: #71717a;     /* rgb(113, 113, 122) — secondary text */
   --color-hair: #e4e4e7;      /* rgb(228, 228, 231) — hairlines */
-  --color-periwinkle: #b8c7ff; /* rgb(184, 199, 255) — eyebrow over dark */
+  --color-periwinkle: #a7e3b5; /* pale green — eyebrow over dark */
 
-  /* CGE's own green, sampled from the logo artwork (#00a810 dominates it) */
-  --color-cge: #00a810;
-  --color-cge-600: #00860d;
+  /* CGE's own green. Now that the primary is green these are the same family,
+     so they point at the brand scale rather than drifting a few degrees off it. */
+  --color-cge: var(--color-brand);
+  --color-cge-600: var(--color-brand-600);
   --color-cge-300: #7ae889;
 
   /* accents */
@@ -106,6 +109,29 @@ body {
   display: none;
 }
 
+/* Scroll reveal.
+   One shared transition for the whole site so sections read as one page rather
+   than as separately-timed pieces. Driven by a class the observer in Reveal adds,
+   not per-element JS, so it runs on the compositor and costs nothing to scroll.
+   The observer fires ~140px before the element reaches the fold, so by the time
+   it is comfortably on screen the move has already settled. */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+  transition:
+    opacity 0.45s cubic-bezier(0.33, 1, 0.68, 1),
+    transform 0.45s cubic-bezier(0.33, 1, 0.68, 1);
+  transition-delay: var(--reveal-delay, 0s);
+}
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+/* Scrolled past before it could animate — show it outright. */
+.reveal.reveal-now {
+  transition: none;
+}
+
 @keyframes marquee {
   to {
     transform: translateX(-50%);
@@ -119,6 +145,12 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal.is-in {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
   .animate-marquee {
     animation: none;
   }
