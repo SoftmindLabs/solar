@@ -71,9 +71,15 @@ export const home = {
     // Drop a logo file in /public and point `logo` at it; tiles with an empty
     // `logo` fall back to showing the partner name as a wordmark.
     partners: [
-      { name: "Glico General Insurance", logo: "" },
-    ],
-    image: "/solar.jpeg",
+      { name: "Deye", logo: "/deye-solar.webp" },
+      { name: "Jinko Solar", logo: "/jinko-solar.png" },
+      { name: "Felicity Solar", logo: "/felicity-solar.webp" },
+      // Converted from the supplied .jxl: browsers other than Safari cannot
+      // decode JPEG XL, so the original would have rendered as a broken tile.
+      { name: "SRNE", logo: "/srne-solar.png" },
+      // Annotated so `logo: ""` stays valid: without it TypeScript infers the
+      // literal paths and treats the wordmark fallback as unreachable.
+    ] as { name: string; logo: string }[],
   },
 
   // 10 — footprint counters
