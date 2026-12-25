@@ -21,7 +21,7 @@ export const home = {
     wordmark: "ENTRY TIER",
     cta: { label: "Explore Entry Tier", href: "/packages#entry-tier" },
     disclaimer: "Specifications are indicative and tested under standard test conditions.",
-    image: img(photo.heroPanels, 1400),
+    image: "/solar.jpeg",
   },
 
   // 04 — coverage map ("Find us V2")
@@ -73,7 +73,7 @@ export const home = {
     partners: [
       { name: "Glico General Insurance", logo: "" },
     ],
-    image: img(photo.control, 2000),
+    image: "/solar.jpeg",
   },
 
   // 10 — footprint counters
