@@ -21,7 +21,7 @@ export function ImpactGrid() {
           </h2>
         </Reveal>
 
-        <div className="no-scrollbar -mx-6 grid snap-x snap-mandatory grid-flow-col grid-rows-[182px_182px] auto-cols-[260px] gap-4 overflow-x-auto scroll-px-6 px-6 md:mx-0 md:auto-cols-auto md:grid-flow-row md:grid-cols-3 md:grid-rows-none md:gap-[30px] md:overflow-visible md:px-0">
+        <div className="no-scrollbar -mx-6 grid snap-x snap-mandatory grid-flow-col-dense grid-rows-[182px_182px] auto-cols-[260px] gap-4 overflow-x-auto scroll-px-6 px-6 md:mx-0 md:auto-cols-auto md:grid-flow-row md:grid-cols-3 md:grid-rows-none md:gap-[30px] md:overflow-visible md:px-0">
           {/* column 1 */}
           <div className="contents md:mt-20 md:flex md:w-auto md:flex-col md:gap-[26px]">
             <PhotoTile src={photos[0]} h="md:h-[420px]" overlay={stats[0]} delay={0} />
@@ -57,7 +57,7 @@ export function ImpactGrid() {
   );
 }
 
-type Stat = { value: string; label: string; emoji: string };
+type Stat = { value: string; label: string; icon: string };
 
 function PhotoTile({ src, h, overlay, delay }: { src: string; h: string; overlay?: Stat; delay: number }) {
   return (
@@ -79,7 +79,9 @@ function PhotoTile({ src, h, overlay, delay }: { src: string; h: string; overlay
 function StatTile({ stat, delay }: { stat: Stat; delay: number }) {
   return (
     <Reveal delay={delay} className="flex h-full snap-start flex-col items-center justify-center gap-2.5 rounded-[24px] bg-cream p-5 text-center md:h-auto md:min-h-[220px] md:gap-3 md:rounded-[40px] md:p-10">
-      <span className="text-[32px] leading-none md:text-[40px]" aria-hidden>{stat.emoji}</span>
+      <span className="relative h-10 w-10 shrink-0 md:h-14 md:w-14">
+        <Image src={stat.icon} alt="" fill sizes="56px" className="object-contain" />
+      </span>
       <p className="text-[16px] leading-[24px] font-semibold md:text-[20px] md:leading-[30px]">
         {stat.value}
         <span className="block font-normal">{stat.label}</span>
@@ -90,27 +92,15 @@ function StatTile({ stat, delay }: { stat: Stat; delay: number }) {
 
 function AwardTile({ text, delay }: { text: string; delay: number }) {
   return (
-    <Reveal delay={delay} className="flex h-full snap-start items-center justify-center gap-2 rounded-[24px] bg-cream p-4 text-center md:h-auto md:min-h-[220px] md:gap-3 md:rounded-[40px] md:p-8">
-      <Laurel />
-      <p className="max-w-[200px] text-[15px] leading-[21px] font-medium md:text-[18px] md:leading-[26px]">{text}</p>
-      <Laurel flip />
+    <Reveal delay={delay} className="relative flex h-full snap-start items-center justify-center overflow-hidden rounded-[24px] bg-cream p-4 text-center md:h-auto md:min-h-[220px] md:rounded-[40px] md:p-8">
+      {/* goldgrain.avif is the laurel PAIR in one file: each branch sits in the outer
+          25% of its width, leaving a clear gap across the middle 49.8%. The gap is a
+          fixed fraction of the image, so the laurel is sized to the tile and the text
+          capped at 44% of it — that keeps the words off the branches at every width,
+          which a fixed max-width could not. */}
+      <Image src="/goldgrain.avif" alt="" width={512} height={306}
+        className="pointer-events-none absolute left-0 top-1/2 w-full -translate-y-1/2" />
+      <p className="relative max-w-[44%] text-[13px] leading-[18px] font-medium md:text-[15px] md:leading-[21px] lg:text-[17px] lg:leading-[25px]">{text}</p>
     </Reveal>
-  );
-}
-
-/** The gold laurel branch the reference sets either side of an award. */
-function Laurel({ flip = false }: { flip?: boolean }) {
-  return (
-    <svg width="32" height="52" viewBox="0 0 44 70" fill="none" aria-hidden
-      className={`shrink-0 md:h-[70px] md:w-[44px] ${flip ? "-scale-x-100" : ""}`}>
-      <path d="M34 4C18 12 8 26 9 42c1 13 9 21 18 24" stroke="#C9A227" strokeWidth="3" strokeLinecap="round" />
-      {[
-        [30, 9, -35], [24, 17, -28], [19, 26, -20], [15, 35, -10],
-        [14, 45, 2], [17, 54, 14], [23, 61, 26],
-      ].map(([x, y, r]) => (
-        <ellipse key={`${x}-${y}`} cx={x} cy={y} rx="8.5" ry="3.6" fill="#C9A227"
-          transform={`rotate(${r} ${x} ${y})`} />
-      ))}
-    </svg>
   );
 }

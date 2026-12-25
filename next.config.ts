@@ -8,6 +8,11 @@ const nextConfig: NextConfig = {
     // placeholder stock photos — remove once real project photos are in /public
     remotePatterns: [{ protocol: "https", hostname: "images.unsplash.com", pathname: "/**" }],
   },
+  // The support page became /contact; keep the old path working for anything
+  // already pointing at it.
+  async redirects() {
+    return [{ source: "/support", destination: "/contact", permanent: true }];
+  },
   turbopack: {
     rules: {
       "*.css": {

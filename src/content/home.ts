@@ -101,11 +101,14 @@ export const home = {
       { text: "Ghana Climate Innovation Award, 2024", image: img(photo.community, 1200) },
       { text: "Best Residential Energy Provider at the West Africa Energy Awards, 2024", image: img(photo.training, 1200) },
     ],
+    // The reference's gold marks, in its own pairings: a coin stack for savings,
+    // a briefcase for jobs, a bolt for energy. The first stat renders as a photo
+    // overlay, so its icon is never drawn.
     stats: [
-      { value: "31.2 GWh", label: "of clean electricity generated", emoji: "\u26a1" },
-      { value: "More money saved", label: "every month vs grid power", emoji: "\ud83e\ude99" },
-      { value: "1,200+ jobs", label: "supported across the value chain", emoji: "\ud83d\udcbc" },
-      { value: "1.7 MW", label: "of solar installed", emoji: "\u2600\ufe0f" },
+      { value: "31.2 GWh", label: "of clean electricity generated", icon: "/thunderavif.avif" },
+      { value: "More money saved", label: "every month vs grid power", icon: "/coin.avif" },
+      { value: "1,200+ jobs", label: "supported across the value chain", icon: "/suitcaseavif.avif" },
+      { value: "1.7 MW", label: "of solar installed", icon: "/thunderavif.avif" },
     ],
     photos: [
       img(photo.community, 1200),

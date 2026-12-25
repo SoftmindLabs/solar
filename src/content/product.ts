@@ -114,7 +114,7 @@ export const product = {
       { title: "Insurance support available", text: "Protection for your system and your home." },
       { title: "Monitored around the clock", text: "We see a fault before you do, and call you first." },
     ],
-    cta: { label: "Product support", href: "/support" },
+    cta: { label: "Product support", href: "/contact" },
     note: "*Coverage varies by component: up to 10 years on the inverter, 25 years on panel output. Terms and exclusions apply.",
   },
 } as const;

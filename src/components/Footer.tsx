@@ -1,10 +1,14 @@
 import Link from "next/link";
 import { site } from "@/content/site";
 import { Logo } from "./Icons";
+import { CurrentYear } from "./ui";
 
 async function Year() {
+  // The cache boundary is required, not incidental: with cacheComponents on, an
+  // uncached clock read here would force every page holding the footer to render
+  // dynamically. CurrentYear then corrects this baked-in value in the browser.
   "use cache";
-  return new Date().getFullYear();
+  return <CurrentYear fallback={new Date().getFullYear()} />;
 }
 
 /** "+233 53 747 0470" -> "tel:+233537470470". */

@@ -1,7 +1,7 @@
 "use client";
 
 import { useInView, useMotionValue, animate } from "motion/react";
-import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useRef, useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
 
 /**
  * Fade + rise into view.
@@ -199,4 +199,24 @@ export function RailProgress({ className = "", tone = "dark" }: { className?: st
       <div ref={bar} className={`h-[3px] w-[34px] rounded-full ${fill}`} />
     </div>
   );
+}
+
+/**
+ * The current year, corrected against the visitor's own clock.
+ *
+ * The footer's copyright sits in prerendered HTML, so the year is fixed at build
+ * time: a site built in December would keep showing the old year into January
+ * until something regenerated the page — which never happens on a static host.
+ * This starts from the server's value, so the first client render matches the
+ * markup and hydration stays clean, then re-reads the clock on mount.
+ */
+const neverChanges = () => () => {};
+const readYear = () => new Date().getFullYear();
+
+export function CurrentYear({ fallback }: { fallback: number }) {
+  // useSyncExternalStore, not setState in an effect: it serves `fallback` while
+  // rendering on the server and through hydration, then switches to the browser
+  // clock — the one API that reads a client-only value without a mismatch.
+  const year = useSyncExternalStore(neverChanges, readYear, () => fallback);
+  return <>{year}</>;
 }

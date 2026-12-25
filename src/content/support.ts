@@ -1,15 +1,15 @@
 import { img, photo } from "./img";
 
-/** /support. ALL CONTACT DETAILS AND ANSWERS ARE PLACEHOLDERS. */
+/** /contact. ALL CONTACT DETAILS AND ANSWERS ARE PLACEHOLDERS. */
 export const support = {
   meta: {
-    title: "Support — CGE Solar",
+    title: "Contact — CGE Solar",
     description:
-      "Get product help, owner manuals, warranty information, FAQs and your local CGE Solar team.",
+      "Talk to CGE Solar about a new system, a quote for your home, or help with an installation. Send a message and the right team will come back to you.",
   },
   hero: {
     title: "Let's talk.",
-    subtitle: "Find quick answers, product documents, or contact the right CGE Solar team.",
+    subtitle: "Tell us what you need and the right CGE Solar team will come back to you.",
     image: img(photo.installerCrew, 2000),
   },
 

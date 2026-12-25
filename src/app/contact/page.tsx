@@ -7,7 +7,7 @@ import { Footer } from "@/components/Footer";
 
 export const metadata: Metadata = support.meta;
 
-export default function SupportPage() {
+export default function ContactPage() {
   return (
     <>
       <Nav />

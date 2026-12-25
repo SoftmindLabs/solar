@@ -14,7 +14,7 @@ export const site = {
       { label: "Packages", href: "/packages" },
       { label: "Our story", href: "/about" },
       { label: "News & Blog", href: "/news" },
-      { label: "Support", href: "/support" },
+      { label: "Contact", href: "/contact" },
     ],
     cta: { label: "Book free survey", href: "/#quote" },
   },
@@ -164,7 +164,7 @@ export const site = {
         links: [
           { label: "Our story", href: "/about" },
           { label: "News & Blog", href: "/news" },
-          { label: "Support", href: "/support" },
+          { label: "Contact", href: "/contact" },
         ],
       },
     ],

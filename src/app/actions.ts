@@ -15,7 +15,7 @@ export async function submitLead(_prev: LeadState, formData: FormData): Promise<
 
 export type EnquiryState = { ok: boolean; message: string } | null;
 
-/** /support contact form. Logged for now — wire to email or CRM before launch. */
+/** /contact form. Logged for now — wire to email or CRM before launch. */
 export async function submitEnquiry(_prev: EnquiryState, formData: FormData): Promise<EnquiryState> {
   const name = String(formData.get("name") ?? "").trim();
   const email = String(formData.get("email") ?? "").trim();

@@ -8,7 +8,7 @@ import { SectionHead } from "./blocks";
 
 const field = "w-full rounded-2xl bg-cream px-5 py-3.5 text-lg outline-none ring-brand focus:ring-2";
 
-/** /support — contact form. */
+/** /contact — contact form. */
 export function EnquiryForm() {
   const [state, action, pending] = useActionState<EnquiryState, FormData>(submitEnquiry, null);
   const f = support.form;
@@ -65,7 +65,7 @@ export function EnquiryForm() {
   );
 }
 
-/** /support — manuals, warranty and quality documents. */
+/** /contact — manuals, warranty and quality documents. */
 export function SupportDocuments() {
   const { title, items } = support.documents;
   return (
@@ -87,7 +87,7 @@ export function SupportDocuments() {
   );
 }
 
-/** /support — regional call centres. */
+/** /contact — regional call centres. */
 export function LocalTeams() {
   const { title, subtitle, labels, offices } = support.teams;
   return (
@@ -128,7 +128,7 @@ function ContactRow({ label, value, href }: { label: string; value: string; href
   );
 }
 
-/** /support — FAQ accordion. */
+/** /contact — FAQ accordion. */
 export function Faq() {
   const { title, subtitle, items, more } = support.faq;
   const [open, setOpen] = useState<number | null>(0);
