@@ -67,7 +67,7 @@ export const support = {
       },
       {
         q: "How do I get in touch?",
-        a: "Call your regional team on the numbers above, send a message through this page, or email hello@cgesolar.example.",
+        a: "Call your regional team on the numbers above, send a message through this page, or email info@cgesolar.com.",
       },
       {
         q: "What system sizes do you offer?",

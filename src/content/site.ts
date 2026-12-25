@@ -6,8 +6,8 @@ import { img } from "./img";
 export const site = {
   brand: "CGE Solar",
   currency: "GH₵",
-  phone: "+233 20 000 0000", // PLACEHOLDER,
-  email: "hello@cgesolar.example",
+  phones: ["+233 53 747 0470", "+233 59 739 5550"],
+  email: "info@cgesolar.com",
 
   nav: {
     links: [
@@ -169,9 +169,9 @@ export const site = {
       },
     ],
     social: [
-      { label: "LinkedIn", href: "#" },
-      { label: "Facebook", href: "#" },
-      { label: "Instagram", href: "#" },
+      { label: "Instagram", href: "https://www.instagram.com/cge.solar" },
+      { label: "TikTok", href: "https://www.tiktok.com/@cge.solar" },
+      { label: "Facebook", href: "https://web.facebook.com/profile.php?id=61596301084369" },
     ],
     region: "Ghana",
   },

@@ -94,20 +94,21 @@ export function Projects() {
   return (
     <section id="projects" className="scroll-mt-24 bg-sand px-6 py-[60px] md:py-[90px] md:px-[60px]">
       <div className="mx-auto max-w-[1320px]">
-        <Reveal className="text-center">
-          <h2 className="h-display text-[28px] leading-[36px] md:text-5xl">{projects.title}</h2>
-          <p className="mt-4 text-xl text-ink/60">{projects.subtitle}</p>
+        <Reveal className="flex flex-col items-start gap-4 text-left md:items-center md:text-center">
+          <h2 className="h-display text-[28px] leading-[36px] md:text-[56px] md:leading-[67px]">{projects.title}</h2>
+          <p className="max-w-[531px] text-[17px] leading-[26px] tracking-[-0.4px] text-ink/60 md:text-[20px] md:leading-[30px]">{projects.subtitle}</p>
         </Reveal>
-        <div className="mt-12 grid gap-6 md:grid-cols-3">
+        {/* Same card shell as the homepage feature rail: r24, clipped, no shadow. */}
+        <div className="mx-auto mt-10 grid max-w-[1040px] gap-5 md:grid-cols-3">
           {projects.items.map((p, i) => (
-            <Reveal key={p.place} delay={i * 0.1}>
-              <article className="overflow-hidden rounded-3xl bg-white shadow-[0_2px_8px_rgba(0,0,0,0.06)]">
-                <div className="relative aspect-4/3">
+            <Reveal key={p.place} delay={i * 0.08} className="h-full">
+              <article className="flex h-full flex-col overflow-clip rounded-[24px] bg-white pb-5">
+                <div className="relative aspect-16/10 w-full shrink-0">
                   <Image src={p.image} alt={`Solar installation in ${p.place}`} fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover" />
                 </div>
-                <div className="p-6">
-                  <h3 className="text-xl font-semibold">{p.place}</h3>
-                  <p className="mt-1 text-ink/60">{p.detail}</p>
+                <div className="flex flex-col gap-1 px-5 pt-4">
+                  <h3 className="font-[family-name:var(--font-display)] text-[17px] leading-[24px] font-semibold tracking-[-0.4px] md:text-[19px] md:leading-[26px]">{p.place}</h3>
+                  <p className="text-[14px] leading-[21px] tracking-[-0.2px] text-[#52525b] md:text-[15px] md:leading-[23px]">{p.detail}</p>
                 </div>
               </article>
             </Reveal>
