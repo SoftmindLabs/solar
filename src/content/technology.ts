@@ -84,7 +84,7 @@ export const technology = {
       eyebrow: "Proven under load",
       text: "During the nationwide load-shedding weeks of early 2026, grid supply across whole districts was off for days at a time. CGE homes kept their lights on throughout, and not one system needed an emergency visit.",
       stats: [
-        { value: "2,400+", label: "homes powered through the outage" },
+        { value: "160+", label: "homes powered through the outage" },
         { value: "100%", label: "back to full output once supply returned" },
       ],
     },

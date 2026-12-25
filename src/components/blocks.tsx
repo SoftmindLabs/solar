@@ -26,20 +26,24 @@ export function SectionHead({
 
 /** Dark page header used on every inner page (ESG, Leadership, Support, Trust Centre). */
 export function PageHero({
-  eyebrow, title, subtitle, image, compact = false,
+  eyebrow, title, subtitle, image, compact = false, align = "left",
 }: {
   eyebrow?: string;
   title: string | readonly string[];
   subtitle?: string;
   image?: string;
   compact?: boolean;
+  align?: "left" | "center";
 }) {
   const lines = typeof title === "string" ? [title] : title;
+  const centred = align === "center";
+  // Gutters live on the section so the absolutely positioned image and scrim,
+  // which are inset-0, still bleed to the edges.
   return (
-    <section className={`relative flex overflow-hidden bg-night text-cream ${compact ? "min-h-[46svh] items-end" : "min-h-[62svh] items-end"}`}>
+    <section className={`relative flex overflow-hidden bg-night px-6 text-cream md:px-[60px] ${compact ? "min-h-[46svh] items-end" : "min-h-[62svh] items-end"}`}>
       {image && <Image src={image} alt="" fill priority sizes="100vw" quality={80} className="object-cover" />}
       <div className="absolute inset-0 bg-linear-to-b from-night/85 via-night/55 to-night/90" />
-      <div className="relative z-10 mx-auto w-full max-w-[1320px] pb-16 pt-36 md:pb-24">
+      <div className={`relative z-10 mx-auto w-full max-w-[1320px] pb-16 pt-36 md:pb-24 ${centred ? "text-center" : ""}`}>
         <Reveal>
           {eyebrow && <p className="mb-5 text-sm font-semibold uppercase tracking-[0.18em] text-brand-100/80">{eyebrow}</p>}
           <h1 className="h-display text-[clamp(2.25rem,6vw,4.5rem)]">
@@ -48,11 +52,11 @@ export function PageHero({
         </Reveal>
         {subtitle && (
           <Reveal delay={0.15}>
-            <p className="mt-5 max-w-3xl text-lg text-cream/75 md:text-xl">{subtitle}</p>
+            <p className={`mt-5 max-w-3xl text-lg text-cream/75 md:text-xl ${centred ? "mx-auto" : ""}`}>{subtitle}</p>
           </Reveal>
         )}
       </div>
-      <div className="absolute inset-x-0 bottom-6 z-10 mx-auto hidden max-w-[1320px] text-cream/70 md:block">
+      <div className={`absolute inset-x-0 bottom-6 z-10 mx-auto hidden max-w-[1320px] px-6 text-cream/70 md:block md:px-[60px] ${centred ? "text-center" : ""}`}>
         <span className="text-lg">Scroll to explore</span>
       </div>
     </section>

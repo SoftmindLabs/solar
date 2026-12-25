@@ -13,13 +13,13 @@ export const home = {
     title: "The system that pays you back",
     subtitle: "Every unit costs less. Every month keeps more.",
     specs: [
-      { value: "Up to 32", unit: "kWh", label: "Produced per day" },
+      { value: "2.5", unit: "kWp", label: "PV panels" },
       { value: "5", unit: "kW", label: "Inverter power" },
-      { value: "10.2", unit: "kWh", label: "Battery storage" },
-      { value: "25", unit: "yrs", label: "Panel warranty" },
+      { value: "5", unit: "kWh", label: "Battery storage" },
+      { value: "5", unit: "yrs", label: "Warranty" },
     ],
-    wordmark: "HELIOS H5",
-    cta: { label: "Explore Helios H5", href: "/helios" },
+    wordmark: "ENTRY TIER",
+    cta: { label: "Explore Entry Tier", href: "/packages#entry-tier" },
     disclaimer: "Specifications are indicative and tested under standard test conditions.",
     image: img(photo.heroPanels, 1400),
   },
@@ -27,7 +27,7 @@ export const home = {
   // 04 — coverage map ("Find us V2")
   findUs: {
     title: "Largest rooftop network in Ghana",
-    filters: ["All", "Service hub", "Showroom"],
+    filters: ["All", "Service hub"],
     country: "Ghana",
     cityLabel: "Select city",
     stats: [
@@ -35,24 +35,11 @@ export const home = {
       { value: 18, label: "Showrooms" },
     ],
     growing: "and growing ...",
-    cities: ["Accra", "Kumasi", "Tema", "Takoradi", "Tamale", "Cape Coast", "Ho", "Koforidua"],
+    cities: ["Tema", "Accra", "Kumasi"],
     places: [
-      { name: "CGE Solar East Legon", area: "East Legon, Accra", kind: "Service hub" },
-      { name: "CGE Solar Osu", area: "Osu, Accra", kind: "Showroom" },
-      { name: "Adenta Power Centre", area: "Adenta, Accra", kind: "Service hub" },
-      { name: "Spintex Solar Point", area: "Spintex, Accra", kind: "Service hub" },
-      { name: "Tema Community 7", area: "Tema, Greater Accra", kind: "Service hub" },
-      { name: "Madina Energy Store", area: "Madina, Accra", kind: "Showroom" },
-      { name: "Kasoa Solar Depot", area: "Kasoa, Central", kind: "Service hub" },
-      { name: "Kumasi Adum Hub", area: "Adum, Kumasi", kind: "Showroom" },
-      { name: "Asokwa Service Point", area: "Asokwa, Kumasi", kind: "Service hub" },
-      { name: "Suame Energy Works", area: "Suame, Kumasi", kind: "Service hub" },
-      { name: "Takoradi Market Circle", area: "Takoradi, Western", kind: "Showroom" },
-      { name: "Tamale Central Hub", area: "Tamale, Northern", kind: "Service hub" },
-      { name: "Cape Coast Solar Stop", area: "Cape Coast, Central", kind: "Service hub" },
-      { name: "Ho Energy Centre", area: "Ho, Volta", kind: "Service hub" },
-      { name: "Koforidua Power Point", area: "Koforidua, Eastern", kind: "Showroom" },
-      { name: "Sunyani Solar Yard", area: "Sunyani, Bono", kind: "Service hub" },
+      { name: "CGE Tema", area: "Tema, Greater Accra", kind: "Service hub", lat: 5.6698, lng: -0.0166 },
+      { name: "CGE Accra", area: "Accra, Greater Accra", kind: "Service hub", lat: 5.6037, lng: -0.187 },
+      { name: "CGE Kumasi", area: "Kumasi, Ashanti", kind: "Service hub", lat: 6.6885, lng: -1.6244 },
     ],
   },
 
@@ -78,11 +65,14 @@ export const home = {
 
   // 09 — technology banner
   techBanner: {
-    title: "Built to keep every home powered",
+    title: "Partnering with top brands",
     subtitle:
-      "From the app on your phone to the systems behind every inverter, CGE technology keeps working even when the grid, the signal or the payment network doesn't.",
-    chips: ["CGE App", "CGE Connect", "SunMap", "PayTrack"],
-    cta: { label: "Explore our technology", href: "/technology" },
+      "Every CGE system is built with manufacturers, insurers and financiers we trust to stand behind it.",
+    // Drop a logo file in /public and point `logo` at it; tiles with an empty
+    // `logo` fall back to showing the partner name as a wordmark.
+    partners: [
+      { name: "Glico General Insurance", logo: "" },
+    ],
     image: img(photo.control, 2000),
   },
 
@@ -90,7 +80,7 @@ export const home = {
   footprint: {
     title: ["CGE Solar is building", "more than rooftops.."],
     stats: [
-      { value: 2400, suffix: "+", label: "Homes powered" },
+      { value: 160, suffix: "+", label: "Homes powered" },
       { value: 42, label: "Service hubs" },
       { value: 18.6, suffix: " K", label: "Tonnes of CO₂ avoided" },
       { value: 7, label: "Regions covered" },
@@ -109,7 +99,7 @@ export const home = {
       { value: "31.2 GWh", label: "of clean electricity generated", emoji: "\u26a1" },
       { value: "More money saved", label: "every month vs grid power", emoji: "\ud83e\ude99" },
       { value: "1,200+ jobs", label: "supported across the value chain", emoji: "\ud83d\udcbc" },
-      { value: "18.6 MW", label: "of solar installed", emoji: "\u2600\ufe0f" },
+      { value: "1.7 MW", label: "of solar installed", emoji: "\u2600\ufe0f" },
     ],
     photos: [
       img(photo.community, 1200),
@@ -120,7 +110,7 @@ export const home = {
       img(photo.engineer, 1200),
     ],
     closing: "See how we're creating measurable impact across people, products and the planet.",
-    cta: { label: "Learn more", href: "/esg" },
+    cta: { label: "Learn more", href: "/about" },
   },
 
   // 12 — "Factory" / made locally

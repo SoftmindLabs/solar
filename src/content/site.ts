@@ -11,21 +11,11 @@ export const site = {
 
   nav: {
     links: [
-      { label: "Helios H5", href: "/helios" },
-      { label: "Storage & Backup", href: "/storage" },
-      { label: "Technology", href: "/technology" },
+      { label: "Packages", href: "/packages" },
+      { label: "Our story", href: "/about" },
+      { label: "News & Blog", href: "/news" },
+      { label: "Support", href: "/support" },
     ],
-    dropdown: {
-      label: "About us",
-      items: [
-        { label: "Our story", href: "/about" },
-        { label: "Our team", href: "/leadership" },
-        { label: "Sustainability", href: "/esg" },
-        { label: "News & Blog", href: "/news" },
-        { label: "Support", href: "/support" },
-        { label: "Trust Centre", href: "/trust-centre" },
-      ],
-    },
     cta: { label: "Book free survey", href: "/#quote" },
   },
 
@@ -43,8 +33,8 @@ export const site = {
   stats: {
     eyebrow: "Powering homes with clean energy",
     items: [
-      { icon: "sun", value: 2400, suffix: "+", label: "Homes powered" },
-      { icon: "bolt", value: 18.6, decimals: 1, suffix: " MW", label: "Solar installed" },
+      { icon: "sun", value: 160, suffix: "+", label: "Homes powered" },
+      { icon: "bolt", value: 1.7, decimals: 1, suffix: " MW", label: "Solar installed" },
       { icon: "leaf", value: 31.2, decimals: 1, suffix: "K", label: "Tonnes of CO₂ avoided" },
       { icon: "shield", value: 25, suffix: " yrs", label: "Panel warranty" },
     ],
@@ -69,12 +59,12 @@ export const site = {
   },
 
   features: {
-    title: "Engineered for every rooftop",
+    title: "Engineered to save You money",
     subtitle: "Built to handle the sun, storms and seasons you live with.",
     items: [
       { title: "Installed in a single day", text: "Survey, design, install. Going solar as easy as 1..2..3..", image: img("1624397640148-949b1732bb0a", 900) },
       { title: "Tier-1 panels and inverters", text: "Premium hardware built for decades of reliable output.", image: img("1559302504-64aae6ca6b6d", 900) },
-      { title: "Track your energy live", text: "Live visibility of your production & savings on demand.", image: img("1509391366360-2e959784a276", 900) },
+      { title: "Track your energy live", text: "Live visibility of your production & savings on demand.", image: "/dashboard.jpeg" },
       { title: "Backed by expert crews", text: "Licensed installers who handle permits and inspections.", image: img("1542336391-ae2936d8efe4", 900) },
     ],
   },
@@ -160,14 +150,12 @@ export const site = {
       {
         title: "Products",
         links: [
-          { label: "Helios H5", href: "/helios" },
-          { label: "Storage & Backup", href: "/storage" },
+          { label: "Packages", href: "/packages" },
         ],
       },
       {
         title: "Ecosystem",
         links: [
-          { label: "Technology", href: "/technology" },
           { label: "Coverage", href: "/#coverage" },
         ],
       },
@@ -175,11 +163,8 @@ export const site = {
         title: "About us",
         links: [
           { label: "Our story", href: "/about" },
-          { label: "Our team", href: "/leadership" },
           { label: "News & Blog", href: "/news" },
           { label: "Support", href: "/support" },
-          { label: "Sustainability", href: "/esg" },
-          { label: "Trust Centre", href: "/trust-centre" },
         ],
       },
     ],

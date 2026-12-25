@@ -2,12 +2,12 @@ import { img, photo } from "./img";
 
 /** /helios — the flagship home system page. ALL COPY AND NUMBERS ARE PLACEHOLDERS. */
 export const product = {
-  name: "Helios H5",
+  name: "Entry Tier",
   slug: "/helios",
   meta: {
-    title: "Helios H5 — CGE Solar",
+    title: "Entry Tier — CGE Solar",
     description:
-      "The Helios H5 home solar system — output, storage, backup and daily running cost, built for Ghanaian homes.",
+      "The Entry Tier home solar system — output, storage, backup and daily running cost, built for Ghanaian homes.",
   },
 
   // 00 — hero
@@ -86,7 +86,7 @@ export const product = {
   // 05 — design
   design: {
     title: "Designed with intent",
-    subtitle: "The Helios H5 balances output, roof load and how a home actually looks.",
+    subtitle: "The Entry Tier balances output, roof load and how a home actually looks.",
     items: [
       { title: "Low-profile mounting", text: "Sits close to the roof line so the system reads as part of the house.", image: img(photo.homeEvening, 1200) },
       { title: "Tidy, labelled wiring", text: "Conduit, isolators and labels to standard — inspection-ready on day one.", image: img(photo.inverter, 1200) },

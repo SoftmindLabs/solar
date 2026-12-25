@@ -21,7 +21,7 @@ export function ImpactGrid() {
           </h2>
         </Reveal>
 
-        <div className="no-scrollbar -mx-6 grid snap-x snap-mandatory grid-flow-col grid-rows-[182px_182px] auto-cols-[260px] gap-4 overflow-x-auto px-6 md:mx-0 md:auto-cols-auto md:grid-flow-row md:grid-cols-3 md:grid-rows-none md:gap-[30px] md:overflow-visible md:px-0">
+        <div className="no-scrollbar -mx-6 grid snap-x snap-mandatory grid-flow-col grid-rows-[182px_182px] auto-cols-[260px] gap-4 overflow-x-auto scroll-px-6 px-6 md:mx-0 md:auto-cols-auto md:grid-flow-row md:grid-cols-3 md:grid-rows-none md:gap-[30px] md:overflow-visible md:px-0">
           {/* column 1 */}
           <div className="contents md:mt-20 md:flex md:w-auto md:flex-col md:gap-[26px]">
             <PhotoTile src={photos[0]} h="md:h-[420px]" overlay={stats[0]} delay={0} />

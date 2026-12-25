@@ -64,7 +64,7 @@ export const news = {
         },
         {
           heading: "About CGE Solar",
-          text: "CGE Solar designs, installs and maintains rooftop solar and home battery systems across Ghana. With more than 2,400 homes powered, 18.6 MW installed and 42 service hubs, the company is building the service network that keeps clean power running for decades. For more information, visit www.cgesolar.example.",
+          text: "CGE Solar designs, installs and maintains rooftop solar and home battery systems across Ghana. With more than 160 homes powered, 1.7 MW installed and 42 service hubs, the company is building the service network that keeps clean power running for decades. For more information, visit www.cgesolar.example.",
         },
       ],
     },
@@ -143,7 +143,7 @@ export const news = {
       date: "Jul 9, 2026",
       kind: "news",
       external: "#",
-      title: "2,400 homes and counting: inside CGE Solar's plan to put a battery in every Ghanaian home",
+      title: "160 homes and counting: inside CGE Solar's plan to put a battery in every Ghanaian home",
       summary: "How a small Accra installer became a national service network.",
       image: img(photo.rooftopInstall, 1200),
     },

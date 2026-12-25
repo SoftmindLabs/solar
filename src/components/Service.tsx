@@ -60,10 +60,10 @@ export function Service() {
           </h2>
         </Reveal>
 
-        <div className="no-scrollbar -mx-6 mt-15 flex snap-x snap-mandatory gap-5 overflow-x-auto px-6 md:mx-0 md:grid md:grid-cols-3 md:gap-0 md:overflow-visible md:px-0">
+        <div className="no-scrollbar -mx-6 mt-15 flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-px-6 px-6 md:mx-0 md:grid md:grid-cols-3 md:gap-0 md:overflow-visible md:px-0">
           {promises.map((p, i) => (
             <Reveal key={p.title} delay={i * 0.08}
-              className={`w-[260px] shrink-0 snap-start border-ink/10 md:w-auto md:border-r-0 md:px-10 md:pr-10 ${i > 0 ? "md:border-l" : "md:pl-0"} ${i === promises.length - 1 ? "md:pr-0" : "max-md:border-r max-md:pr-7"}`}>
+              className={`w-[min(100vw_-_96px,360px)] shrink-0 snap-start border-ink/10 md:w-auto md:border-r-0 md:px-10 md:pr-10 ${i > 0 ? "md:border-l" : "md:pl-0"} ${i === promises.length - 1 ? "md:pr-0" : "max-md:border-r max-md:pr-5"}`}>
               <h3 className="text-[19px] font-semibold leading-[24px] tracking-tight md:text-[30px] md:leading-tight">{p.title}</h3>
               <p className="mt-3 text-[15px] leading-relaxed text-ink/55 md:mt-4 md:text-xl">{p.text}</p>
             </Reveal>
@@ -80,7 +80,7 @@ export function Service() {
       </div>
 
       <div ref={track}
-        className="no-scrollbar mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto md:gap-6 scroll-px-6 px-6 md:scroll-px-[60px] md:px-[60px]">
+        className="no-scrollbar mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto md:gap-6 scroll-pl-6 scroll-pr-6 pl-6 pr-6 md:scroll-pl-[max(60px,calc((100%_-_1320px)/2_+_60px))] md:scroll-pr-[60px] md:pl-[max(60px,calc((100%_-_1320px)/2_+_60px))] md:pr-[60px]">
         {places.map((p, i) => (
           <Reveal key={p.name} delay={Math.min(i * 0.04, 0.3)} className="snap-start">
             <article className="flex h-[300px] w-[300px] flex-col rounded-[16px] bg-white p-6 md:h-[387px] md:w-[360px] md:p-10 shadow-[0_1px_2px_0_rgba(15,14,37,0.05)]">

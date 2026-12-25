@@ -1,22 +1,33 @@
 "use client";
 
-import { useRef, useState } from "react";
+import dynamic from "next/dynamic";
+import { useMemo, useRef, useState } from "react";
 import { home } from "@/content/home";
 import { CountUp, Reveal, RailProgress } from "./ui";
 
 const { title, filters, country, cityLabel, stats, growing, cities, places } = home.findUs;
 
+/* Leaflet reaches for `window` as it initialises, so it must not render on the server. */
+const LocationMap = dynamic(() => import("./LocationMap"), {
+  ssr: false,
+  loading: () => <div className="h-full w-full bg-white" />,
+});
+
 const mapsUrl = (q: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
 
 /** Home section 04 / Storage section 03 — coverage map with filters above and counters below.
- *  The map panel is a styled placeholder: drop in a real map (MapLibre, Google) when keys exist. */
+ *  The map panel is Leaflet over OpenStreetMap data; see LocationMap. */
 export function FindUs({ heading = title }: { heading?: string | readonly string[] }) {
   const [filter, setFilter] = useState<string>(filters[0]);
   const [city, setCity] = useState<string>("");
   const lines = typeof heading === "string" ? [heading] : heading;
 
-  const shown = places.filter(
-    (p) => (filter === "All" || p.kind === filter) && (!city || p.area.includes(city)),
+  // Memoised so the map effect below does not re-run on every unrelated render.
+  const shown = useMemo(
+    () => places.filter(
+      (p) => (filter === "All" || p.kind === filter) && (!city || p.area.includes(city)),
+    ),
+    [filter, city],
   );
 
   return (
@@ -67,8 +78,8 @@ export function FindUs({ heading = title }: { heading?: string | readonly string
             {city ? (
               <PlaceRail places={shown} />
             ) : (
-              <Reveal delay={0.1} className="relative h-[380px] overflow-hidden rounded-[24px] bg-white md:h-[458px]">
-                <MapPlaceholder places={shown} />
+              <Reveal delay={0.1} className="relative isolate h-[380px] overflow-hidden rounded-[24px] bg-white md:h-[458px]">
+                <LocationMap places={shown} />
               </Reveal>
             )}
           </div>
@@ -128,49 +139,6 @@ function Chevrons() {
 }
 
 /** Decorative stand-in for the interactive map. */
-function MapPlaceholder({ places: pins }: { places: readonly { name: string; kind: string }[] }) {
-  return (
-    <>
-      <svg aria-hidden viewBox="0 0 1320 458" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 h-full w-full">
-        <rect width="1320" height="458" fill="#f1f1ef" />
-        {Array.from({ length: 14 }).map((_, i) => (
-          <line key={`h${i}`} x1="0" y1={i * 34} x2="1320" y2={i * 34} stroke="#e4e4e2" strokeWidth="1" />
-        ))}
-        {Array.from({ length: 40 }).map((_, i) => (
-          <line key={`v${i}`} x1={i * 34} y1="0" x2={i * 34} y2="458" stroke="#e4e4e2" strokeWidth="1" />
-        ))}
-        <path d="M-20 300 Q 330 250 660 300 T 1340 280 L1340 478 L-20 478Z" fill="#e3ebe4" />
-        <path d="M160 0 L300 458" stroke="#fff" strokeWidth="11" fill="none" />
-        <path d="M-20 160 L1340 220" stroke="#fff" strokeWidth="11" fill="none" />
-        <path d="M700 -10 L780 468" stroke="#fff" strokeWidth="7" fill="none" />
-        <path d="M-20 360 Q 400 330 1340 390" stroke="#fff" strokeWidth="8" fill="none" />
-        {pins.map((p, i) => {
-          const cx = 120 + ((i * 167) % 1080);
-          const cy = 70 + ((i * 113) % 310);
-          return (
-            <g key={p.name} filter="url(#pin)">
-              <circle cx={cx} cy={cy} r="13" fill={p.kind === "Service hub" ? "#ea580c" : "#00a810"} />
-              <circle cx={cx} cy={cy} r="4.5" fill="#fff" />
-            </g>
-          );
-        })}
-        <defs>
-          <filter id="pin" x="-50%" y="-50%" width="200%" height="200%">
-            <feDropShadow dx="0" dy="2" stdDeviation="3" floodColor="#000" floodOpacity="0.25" />
-          </filter>
-        </defs>
-      </svg>
-      <div className="absolute bottom-5 right-5 flex flex-col overflow-hidden rounded-[10px] bg-white shadow-[0_2px_8px_rgba(0,0,0,0.14)]">
-        <span className="flex h-10 w-10 items-center justify-center border-b border-ink/10 text-xl leading-none text-ink/70">+</span>
-        <span className="flex h-10 w-10 items-center justify-center text-xl leading-none text-ink/70">−</span>
-      </div>
-      <p className="absolute bottom-5 left-5 rounded-full bg-white/90 px-4 py-2 text-sm font-semibold text-ink/70">
-        {pins.length} locations shown
-      </p>
-    </>
-  );
-}
-
 /** Horizontal rail of location cards with arrow paging, as the reference shows
  *  once a city is chosen: white card, coloured icon disc, name, area, directions pill. */
 function PlaceRail({ places: list }: { places: readonly { name: string; area: string; kind: string }[] }) {

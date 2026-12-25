@@ -1,3 +1,5 @@
+import { img, photo } from "./img";
+
 /** /support. ALL CONTACT DETAILS AND ANSWERS ARE PLACEHOLDERS. */
 export const support = {
   meta: {
@@ -8,6 +10,7 @@ export const support = {
   hero: {
     title: "Let's talk.",
     subtitle: "Find quick answers, product documents, or contact the right CGE Solar team.",
+    image: img(photo.installerCrew, 2000),
   },
 
   form: {
@@ -32,7 +35,6 @@ export const support = {
       { title: "Warranty policies", text: "Coverage details, warranty terms and claim guidance for each product." },
       { title: "Quality policy", text: "How we keep our products safe, reliable and consistently up to standard." },
     ],
-    cta: "View",
   },
 
   teams: {

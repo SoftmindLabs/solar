@@ -13,7 +13,7 @@ export function NewsTeaser() {
           <h2 className="h-display text-[28px] leading-[36px] md:text-[56px]">{news.teaser.title}</h2>
           <span className="hidden md:block"><ArrowLink href="/news" tone="light">{news.teaser.viewAll}</ArrowLink></span>
         </Reveal>
-        <div className="no-scrollbar -mx-6 mt-8 flex snap-x snap-mandatory gap-5 overflow-x-auto md:mt-12 md:gap-6 px-6 md:mx-0 md:grid md:grid-cols-2 md:overflow-visible md:px-0 lg:grid-cols-3">
+        <div className="no-scrollbar -mx-6 mt-8 flex snap-x snap-mandatory gap-5 overflow-x-auto md:mt-12 md:gap-6 scroll-px-6 px-6 md:mx-0 md:grid md:grid-cols-2 md:overflow-visible md:px-0 lg:grid-cols-3">
           {items.map((a, i) => (
             <div key={a.title} className="w-[300px] shrink-0 snap-start md:w-auto">
               <NewsCard article={a} delay={i * 0.06} bare />
