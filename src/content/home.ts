@@ -31,8 +31,8 @@ export const home = {
     country: "Ghana",
     cityLabel: "Select city",
     stats: [
-      { value: 42, label: "Service hubs" },
-      { value: 18, label: "Showrooms" },
+      { value: 3, label: "Service hubs" },
+      { value: 1, label: "Showroom" },
     ],
     growing: "and growing ...",
     cities: ["Tema", "Accra", "Kumasi"],
@@ -87,7 +87,7 @@ export const home = {
     title: ["CGE Solar is building", "more than rooftops.."],
     stats: [
       { value: 160, suffix: "+", label: "Homes powered" },
-      { value: 42, label: "Service hubs" },
+      { value: 3, label: "Service hubs" },
       { value: 18.6, suffix: " K", label: "Tonnes of CO₂ avoided" },
       { value: 7, label: "Regions covered" },
     ],

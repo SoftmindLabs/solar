@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { packages } from "@/content/packages";
 import { site } from "@/content/site";
 import { Reveal } from "./ui";
@@ -18,7 +19,13 @@ export function PackageTiers() {
           {tiers.map((t, i) => (
             <Reveal key={t.id} delay={Math.min(i * 0.06, 0.3)} className="h-full">
               <article id={t.id}
-                className="flex h-full scroll-mt-28 flex-col rounded-[24px] bg-white p-7 md:p-8">
+                className="flex h-full scroll-mt-28 flex-col overflow-clip rounded-[24px] bg-white">
+                <div className="relative h-[190px] w-full shrink-0 md:h-[210px]">
+                  <Image src={t.image} alt={`A ${t.home} running on the ${t.name}`} fill
+                    sizes="(min-width:1024px) 424px, (min-width:768px) 50vw, 100vw"
+                    className="object-cover" />
+                </div>
+                <div className="flex flex-1 flex-col p-7 md:p-8">
                 <h3 className="font-[family-name:var(--font-display)] text-[26px] font-semibold leading-tight tracking-tight md:text-[30px]">
                   {t.name}
                 </h3>
@@ -56,8 +63,11 @@ export function PackageTiers() {
                   </p>
                   <p className="mt-1 text-[14px] text-ink/50">{warranty}</p>
                   <div className="mt-5">
-                    <ArrowLink href={cta.href} full>{cta.label}</ArrowLink>
+                    {/* Carries the tier through to the contact form, which opens with
+                        it already written into the message. */}
+                    <ArrowLink href={`${cta.href}?package=${t.id}#contact`} full>{cta.label}</ArrowLink>
                   </div>
+                </div>
                 </div>
               </article>
             </Reveal>

@@ -1,17 +1,44 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useActionState, useState, useSyncExternalStore } from "react";
 import { submitEnquiry, type EnquiryState } from "@/app/actions";
 import { support } from "@/content/support";
+import { packages } from "@/content/packages";
+import { site } from "@/content/site";
 import { Reveal } from "./ui";
 import { SectionHead } from "./blocks";
 
 const field = "w-full rounded-2xl bg-cream px-5 py-3.5 text-lg outline-none ring-brand focus:ring-2";
 
+const noSubscribe = () => () => {};
+const readPackageId = () =>
+  typeof window === "undefined" ? "" : (new URLSearchParams(window.location.search).get("package") ?? "");
+
+/**
+ * The opening message for a visitor who arrived from a package card.
+ *
+ * useSyncExternalStore, not useSearchParams: reading the query string the Next
+ * way would push this page out of the static shell and into a Suspense
+ * boundary, and setState in an effect is barred by the lint config. This serves
+ * "" while prerendering and through hydration, then reads the real URL.
+ */
+function usePackageMessage() {
+  const id = useSyncExternalStore(noSubscribe, readPackageId, () => "");
+  const tier = packages.tiers.find((t) => t.id === id);
+  if (!tier) return "";
+  // "Inverter" and "Battery" read better lowercase mid-sentence, but a leading
+  // acronym must survive: plain toLowerCase() turns "PV panels" into "pv panels".
+  const specs = tier.specs
+    .map((sp) => `${sp.value} ${sp.unit} ${/^[A-Z]{2,}/.test(sp.label) ? sp.label : sp.label.toLowerCase()}`)
+    .join(", ");
+  return `I'd like to book a free survey for the ${tier.name} — ${specs} — at ${site.currency}${tier.price}. My home is a ${tier.home}.`;
+}
+
 /** /contact — contact form. */
 export function EnquiryForm() {
   const [state, action, pending] = useActionState<EnquiryState, FormData>(submitEnquiry, null);
   const f = support.form;
+  const prefill = usePackageMessage();
 
   return (
     <section id="contact" className="scroll-mt-24 bg-sand px-6 py-[60px] md:py-[90px] md:px-[60px]">
@@ -39,7 +66,8 @@ export function EnquiryForm() {
             </label>
             <label className="grid gap-2 md:col-span-2">
               <span className="font-medium">What&apos;s this about?</span>
-              <select name="reason" className={field} defaultValue="">
+              <select key={prefill} name="reason" className={field}
+                defaultValue={prefill ? f.reasons[0] : ""}>
                 <option value="" disabled>Select a reason…</option>
                 {f.reasons.map((r) => <option key={r}>{r}</option>)}
               </select>
@@ -50,7 +78,7 @@ export function EnquiryForm() {
             </label>
             <label className="grid gap-2 md:col-span-2">
               <span className="font-medium">How can we help?</span>
-              <textarea name="message" required rows={5} className={field} />
+              <textarea key={prefill} name="message" required rows={5} defaultValue={prefill} className={field} />
             </label>
             <div className="md:col-span-2">
               <button disabled={pending} className="w-full rounded-full bg-night px-8 py-4 text-lg font-semibold text-white transition hover:bg-brand disabled:opacity-60 md:w-auto">

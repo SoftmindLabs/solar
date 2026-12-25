@@ -3,6 +3,9 @@ import { img, photo } from "./img";
 /**
  * /packages — the six home system tiers.
  *
+ * ess.jpg covers the first three tiers: they are the same single-storey
+ * build, differing only in panel, inverter and battery size.
+ *
  * Specs, appliance lists, prices and warranty are transcribed from the CGE
  * package artwork. Prices are shown with site.currency; the artwork writes
  * them as "Ghc".
@@ -31,6 +34,7 @@ export const packages = {
   tiers: [
     {
       id: "entry-tier",
+      image: "/ess.jpg",
       name: "Entry Tier",
       home: "2 bedroom house",
       specs: [
@@ -43,6 +47,7 @@ export const packages = {
     },
     {
       id: "standard-tier",
+      image: "/ess.jpg",
       name: "Standard Tier",
       home: "2 bedroom house",
       specs: [
@@ -55,6 +60,7 @@ export const packages = {
     },
     {
       id: "standard-plus-tier",
+      image: "/ess.jpg",
       name: "Standard Plus Tier",
       home: "2 bedroom house",
       specs: [
@@ -67,6 +73,7 @@ export const packages = {
     },
     {
       id: "intermediate-tier",
+      image: "/intermediate.jpg",
       name: "Intermediate Tier",
       home: "2 bedroom house",
       specs: [
@@ -79,6 +86,7 @@ export const packages = {
     },
     {
       id: "advanced-tier",
+      image: "/advanced.jpg",
       name: "Advanced Tier",
       home: "3–4 bedroom house",
       specs: [
@@ -91,6 +99,7 @@ export const packages = {
     },
     {
       id: "premium-tier",
+      image: "/premium.jpg",
       name: "Premium Tier",
       home: "4–6 bedroom house",
       specs: [
@@ -107,6 +116,8 @@ export const packages = {
   powerLine: "power for your",
   getLabel: "What you get",
   runsLabel: "Runs",
-  cta: { label: "Book free survey", href: "/#quote" },
+  // Each card appends ?package=<id>, which the contact form reads to open with
+  // that tier already written into the message.
+  cta: { label: "Book free survey", href: "/contact" },
   note: "Prices are indicative and cover supply and installation. Final pricing depends on your roof, load profile and site survey.",
 } as const;
